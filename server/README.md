@@ -49,7 +49,7 @@ the site and proxies each feature to its backend:
 server/
 ├── docker-compose.yml     # all: `docker compose up`,  one: `docker compose up <service>`
 ├── app/                   # demo server (Express): app.js · config.js · helpers.js · routes/
-└── docker/                # collabo / converter Dockerfiles (+ *-server.js patches)
+└── docker/                # collabo / converter Dockerfiles (+ collabo-demo-patch.js, converter-server.js)
                            # base images pulled from ghcr.io/synapeditor/* — not committed
 ```
 
@@ -70,7 +70,7 @@ server/
 
   | Image | Tag | Built from |
   |---|---|---|
-  | `collabo-ws` | `1.0.23` | `synapeditorcollabo` repo (its GitLab registry image, copied as-is) |
+  | `collabo-ws` | `1.0.6-node24.1` | `synapeditorcollabo` tag `1.0.6-node24.1` (its `dockerfile`) |
   | `converter-api` | `1.0.1` | `editor-global-sdk` `feature/module-builder`, `build/converter` |
   | `export-api` | `0.0.10` | `export_api` repo (its own Dockerfile) |
 
@@ -99,7 +99,13 @@ server/
   name and the upstream error in the server log only. `GEMINI_URL` carries its key in the
   address, so the upstream error string in particular must not go back to the caller.
 - **Collabo patch** — the patched image makes a disconnected collaborator disappear immediately
-  (upstream waits ~30s); see `docker/collabo.Dockerfile`.
+  (upstream waits ~30s). `docker/collabo-demo-patch.js` is loaded through `NODE_OPTIONS=--require`
+  and wraps one y-websocket function, so no upstream file is replaced and a new base tag needs no
+  new patch; see `docker/collabo.Dockerfile`.
+- **Collabo version** - the server line must match the editor the pages load from the CDN.
+  The CDN editor is 3.4.0, which `1.0.6-node24.1` serves. `1.0.9` and later expect the 3.5.0
+  editor's 5-second presence heartbeat; with 3.4.0's 25 seconds they disconnect a working user
+  when someone else joins. Move the tag to the `1.0.2x` line together with the CDN editor.
 - **Apple Silicon (M-series Mac)** — the backend images are built for amd64 only. `docker-compose.yml`
   pins each service to `platform: linux/amd64`, so Docker Desktop runs them under emulation. Turn on
   *Settings → General → Use Rosetta for x86_64/amd64 emulation on Apple Silicon* for faster conversion.

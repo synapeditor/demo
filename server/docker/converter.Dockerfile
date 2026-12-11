@@ -2,5 +2,5 @@
 # the extracted media (don't delete the output dir) and write it to a runner-provided
 # outputId folder, so imported images resolve. Paired with the shared volume in
 # docker-compose.yml.
-FROM ghcr.io/synapeditor/converter-api:1.0.1
+FROM ghcr.io/synapeditor/converter-api:1.0.2
 COPY converter-server.js /app/server.js

@@ -1,5 +1,6 @@
 const express = require('express');
-const request = require('request');
+const { Readable } = require('stream');
+const { pipeline } = require('stream/promises');
 const { CONFIG } = require('../config');
 const { sendError } = require('../errors');
 
@@ -49,6 +50,50 @@ function forwardableBody(body) {
     return next;
 }
 
+// Posts to the upstream and streams its answer straight back as it arrives, so the plugin
+// sees each `data: ...` event without waiting for the whole reply.
+// fetch has already undone any gzip/br encoding, so only the status and the content type
+// are passed on: the upstream's Content-Encoding and Content-Length no longer describe the
+// bytes we send, and its cookies are no business of the browser's.
+async function streamUpstream(res, url, headers, body) {
+    // Abort the upstream call if the browser disconnects (e.g. user hits Esc). res 'close'
+    // also fires after a normal finish; aborting a finished call does nothing.
+    const controller = new AbortController();
+    res.on('close', () => controller.abort());
+
+    let upstream;
+
+    try {
+        upstream = await fetch(url, { method: 'POST', headers, body, signal: controller.signal });
+    } catch (err) {
+        if (!controller.signal.aborted) {
+            upstreamFailed(res, err);
+        }
+        return;
+    }
+
+    res.status(upstream.status);
+
+    const contentType = upstream.headers.get('content-type');
+
+    if (contentType) {
+        res.setHeader('Content-Type', contentType);
+    }
+
+    if (!upstream.body) {
+        return res.end();
+    }
+
+    try {
+        await pipeline(Readable.fromWeb(upstream.body), res);
+    } catch (err) {
+        if (!controller.signal.aborted) {
+            console.error('[editor-demo] AI upstream failed mid-stream:', err);
+        }
+        // pipeline has already destroyed res, which ends the browser's connection.
+    }
+}
+
 // POST /requestGPT
 // The AI Write Supporter plugin (text channel) posts { model, messages, stream, ... }.
 // We add the OpenAI key from server/.env and stream the SSE response straight back, so
@@ -92,35 +137,17 @@ router.post('/requestGPT', (req, res) => {
     // Force streaming so the plugin worker always receives an event stream.
     const body = Object.assign(forwardableBody(req.body), { stream: true });
 
-    const upstream = request.post({
-        url: CONFIG.GPT_URL,
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + CONFIG.GPT_API_KEY
-        },
-        body: JSON.stringify(body)
-    });
-
-    upstream.on('error', (err) => {
-        if (!res.headersSent) {
-            upstreamFailed(res, err);
-        } else {
-            console.error('[editor-demo] AI upstream failed mid-stream:', err);
-            res.end();
-        }
-    });
-
-    // Forwards the upstream status, headers (text/event-stream) and body to the client.
-    upstream.pipe(res);
-
-    // Abort the upstream call if the browser disconnects (e.g. user hits Esc).
-    req.on('close', () => upstream.abort());
+    // Forwards the upstream status, content type (text/event-stream) and body to the client.
+    streamUpstream(res, CONFIG.GPT_URL, {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + CONFIG.GPT_API_KEY
+    }, JSON.stringify(body));
 });
 
 // POST /requestGPTImage
 // The image channel posts { model, prompt, n, size, quality, ... }. We add the key and
 // return OpenAI's JSON response (image data) as-is.
-router.post('/requestGPTImage', (req, res) => {
+router.post('/requestGPTImage', async (req, res) => {
     if (!isPlainObject(req.body)) {
         return invalidRequest(res, 'a JSON object body is required');
     }
@@ -142,17 +169,34 @@ router.post('/requestGPTImage', (req, res) => {
         return notConfigured(res, 'GPT_IMAGE_API_KEY (or GPT_API_KEY)');
     }
 
-    request.post({
-        url: CONFIG.GPT_IMAGE_URL,
-        headers: { 'Authorization': 'Bearer ' + CONFIG.GPT_IMAGE_API_KEY },
-        json: true,
-        body: forwardableBody(req.body)
-    }, (err, upstreamRes, data) => {
-        if (err) {
-            return upstreamFailed(res, err);
-        }
-        res.status(upstreamRes.statusCode).json(data);
-    });
+    let upstream;
+    let text;
+
+    try {
+        upstream = await fetch(CONFIG.GPT_IMAGE_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Bearer ' + CONFIG.GPT_IMAGE_API_KEY
+            },
+            body: JSON.stringify(forwardableBody(req.body))
+        });
+        text = await upstream.text();
+    } catch (err) {
+        return upstreamFailed(res, err);
+    }
+
+    // Same as before: JSON goes back as parsed, anything else as a JSON string.
+    let data = text;
+
+    try {
+        data = JSON.parse(text);
+    } catch (err) {
+        // not JSON
+    }
+
+    res.status(upstream.status).json(data);
 });
 
 // POST /requestGemini
@@ -182,23 +226,9 @@ router.post('/requestGemini', (req, res) => {
         return notConfigured(res, 'GEMINI_URL');
     }
 
-    const upstream = request.post({
-        url: CONFIG.GEMINI_URL,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(forwardableBody(req.body))
-    });
-
-    upstream.on('error', (err) => {
-        if (!res.headersSent) {
-            upstreamFailed(res, err);
-        } else {
-            console.error('[editor-demo] AI upstream failed mid-stream:', err);
-            res.end();
-        }
-    });
-
-    upstream.pipe(res);
-    req.on('close', () => upstream.abort());
+    streamUpstream(res, CONFIG.GEMINI_URL, {
+        'Content-Type': 'application/json'
+    }, JSON.stringify(forwardableBody(req.body)));
 });
 
 module.exports = router;

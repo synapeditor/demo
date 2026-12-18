@@ -7,7 +7,7 @@ from the CDN; there is no build step.
 
 ## Quick start
 
-Requires Node.js 18+.
+Requires Node.js 22+.
 
 ```bash
 npm create @synapeditor/demo@latest my-synapeditor-app

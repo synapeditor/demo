@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const request = require('request');
-const _ = require('lodash');
+const { Readable } = require('stream');
+const { pipeline } = require('stream/promises');
 const { CONFIG, WORK_DIR } = require('./config');
 
 // Converts backslashes to forward slashes for URL-safe paths
@@ -111,26 +111,26 @@ async function convertLocally(filePath, filename) {
  * @param {string} pbFilePath - Absolute path where the .pb response will be saved
  * @returns {Promise<void>}
  */
-function requestConverterApi(filePath, pbFilePath, outputId) {
+async function requestConverterApi(filePath, pbFilePath, outputId) {
     const url = CONFIG.CONVERTER_SERVER + '/convert';
 
-    return new Promise((resolve, reject) => {
-        console.log('[executeConverter] converter-api:', url, '| outputId:', outputId);
+    console.log('[executeConverter] converter-api:', url, '| outputId:', outputId);
 
-        const wstream = fs.createWriteStream(pbFilePath);
+    // openAsBlob reads the file as it is sent instead of loading it into memory first.
+    // The part keeps the upload's own name, as before, so the converter logs the same name.
+    const form = new FormData();
+    form.append('file', await fs.openAsBlob(filePath), path.basename(filePath));
+    form.append('outputId', String(outputId || ''));
 
-        request.post({ url, formData: { file: fs.createReadStream(filePath), outputId: String(outputId || '') } })
-            .on('error', reject)
-            .on('response', response => {
-                if (_.get(response, 'statusCode') === 200) {
-                    response.pipe(wstream)
-                        .on('error', reject)
-                        .on('close', resolve);
-                } else {
-                    reject(new Error('Conversion failed (converter-api): status ' + _.get(response, 'statusCode')));
-                }
-            });
-    });
+    const response = await fetch(url, { method: 'POST', body: form });
+
+    if (response.status !== 200) {
+        // Nobody reads the error body, so drop it to free the connection.
+        await response.body?.cancel();
+        throw new Error('Conversion failed (converter-api): status ' + response.status);
+    }
+
+    await pipeline(Readable.fromWeb(response.body), fs.createWriteStream(pbFilePath));
 }
 
 module.exports = {

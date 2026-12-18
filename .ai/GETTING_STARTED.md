@@ -10,7 +10,7 @@ files are yours to edit and survive reinstalls.
 
 ## Create the demo
 
-> Prerequisites: Node.js 18+ (`node -v`) · an internet connection (the editor
+> Prerequisites: Node.js 22+ (`node -v`) · an internet connection (the editor
 > core, `synapeditor.min.js` / `.css`, loads from `cdn.synapeditor.com`).
 
 ```bash

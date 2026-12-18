@@ -68,7 +68,7 @@
     <main>
         <section class="index-hero">
             <h1>Synap <b>Editor</b> Demo</h1>
-            <span class="ver">v3.4.6</span>
+            <span class="ver">v3.4.7</span>
         </section>
 
         <section class="index-editor" aria-label="Live editor (Classic mode)">
@@ -103,7 +103,7 @@
                 </summary>
                 <ol class="ln-steps">
                     <li><b>Get a license</b> — an Evaluation / Issue license for local testing, or a Production license for your own domain.<br>Visit <a href="https://www.synapeditor.com" target="_blank" rel="noopener">synapeditor.com</a> or email <a href="mailto:support@synapeditor.co.kr">support@synapeditor.co.kr</a>.</li>
-                    <li><b>Fill in <code>license.config.js</code></b> — your company name, your key, and the <code>editor.license.load.api</code> block, all copied from the dashboard.<br>An Evaluation / Issue license is checked online on every load, so without that block the editor shows "Invalid License."</li>
+                    <li><b>Fill in <code>license.config.js</code></b> — your company name, your key, and the <code>editor.license.load.api</code> block, all copied from the dashboard.<br>Evaluation and Production licenses are both checked online on every load, so without that block the editor shows "Invalid License."</li>
                     <li><b>Open it on localhost</b> — an Evaluation / Issue license works only on localhost; file://, 127.0.0.1 or another IP shows "Invalid License."<br>A Production license works on the domain it is registered to.</li>
                 </ol>
                 <div class="code-block ln-code"><pre><span class="com">// license.config.js — at the project root</span>
@@ -112,7 +112,7 @@
         <span class="var">company</span><span class="punc">:</span> <span class="str">'Your Company'</span><span class="punc">,</span>
         <span class="var">key</span><span class="punc">:</span> <span class="punc">[</span><span class="str">'YOUR-LICENSE-KEY'</span><span class="punc">]</span>
     <span class="punc">}</span><span class="punc">,</span>
-    <span class="com">// Required for an Evaluation / Issue license — paste both from the dashboard</span>
+    <span class="com">// Required for Evaluation and Production licenses: paste both from the dashboard</span>
     <span class="str">'editor.license.load.api'</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">url</span><span class="punc">:</span> <span class="str">'https://www.synapeditor.com/api/v1/load-check'</span><span class="punc">,</span> <span class="var">apiKey</span><span class="punc">:</span> <span class="str">'se_test_...'</span> <span class="punc">}</span>
 <span class="punc">}</span><span class="punc">;</span></pre></div>
             </details>

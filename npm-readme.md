@@ -33,7 +33,7 @@ var synapEditorLicense = {
         company: 'Your Company Name',
         key: ['YOUR-LICENSE-KEY']
     },
-    // Required for an Evaluation license: the editor checks it online every time it loads.
+    // Required for Evaluation and Production licenses: the editor checks it online every time it loads.
     'editor.license.load.api': {
         url: 'https://www.synapeditor.com/api/v1/load-check',
         apiKey: 'se_test_...'
@@ -44,7 +44,7 @@ var synapEditorLicense = {
 | License | Where it runs | `editor.license.load.api` |
 |---|---|---|
 | Evaluation | `http://localhost` only (any port) | Required |
-| Production | Your registered domain | May be left empty |
+| Production | Your registered domain | Required |
 
 ### If you see an `Invalid License.` alert
 

@@ -63,13 +63,11 @@ Once the server is running, open:
    page pops an **`Invalid License.`** alert and no editor appears.
 
 2. **Fill in BOTH blocks the dashboard gives you, including `editor.license.load.api`.**
-   An **Evaluation / Issue** license is a LOAD-type key: the editor verifies it against the
-   license server on every load. If `editor.license.load.api.url` is left empty, the editor
-   **looks fine for about 5 seconds**, then pops **`Invalid License.`** and disappears, no
+   Every license issued at synapeditor.com, **Evaluation and Production alike**, is a
+   LOAD-type key: the editor verifies it against the license server on every load.
+   If `editor.license.load.api.url` is left empty, the editor **looks fine for about 5 seconds**, then pops **`Invalid License.`** and disappears, no
    matter how correct the key is. Don't judge success in the first few seconds.
    Copy the whole block from the dashboard verbatim and change nothing.
-   (Only a **Production** license bound to your own domain verifies offline and may leave
-   `load.api` empty.)
 
 3. **Open it as `localhost`, never `127.0.0.1`.** An Evaluation / Issue license is locked to
    the `localhost` hostname; opening via `127.0.0.1`, another IP, or `file://` also gives
@@ -88,7 +86,7 @@ The license lives in `license.config.js` (at your project root); every demo load
 `synapEditorLicense` before the demos will run. Use an **Evaluation / Issue** license for local
 testing on `localhost`, or a **Production** license bound to your registered domain.
 
-**Evaluation / Issue license (the usual case).** The dashboard hands you two blocks. Paste both.
+**Evaluation and Production licenses alike.** The dashboard hands you two blocks. Paste both.
 
 ```javascript
 var synapEditorLicense = {
@@ -101,7 +99,7 @@ var synapEditorLicense = {
         ]
     },
 
-    // REQUIRED for an Evaluation / Issue license. These are LOAD-type keys: the editor
+    // REQUIRED for Evaluation and Production licenses. These are LOAD-type keys: the editor
     // verifies them against the license server on every load, so leaving `url` empty makes
     // the editor alert "Invalid License." about 5 seconds after load and remove itself. Paste both values exactly as
     // the dashboard printed them — do not blank them out, and do not point them elsewhere.
@@ -113,8 +111,8 @@ var synapEditorLicense = {
 };
 ```
 
-**Production license bound to your own domain.** These verify offline, so `load.api` is not
-used and may be left empty (or omitted entirely).
+A **Production** license works the same way: it is bound to your registered domain instead of
+`localhost`, but it still needs `load.api` filled in exactly as the dashboard printed it.
 
 > When a config object supplies both keys, map them directly into `synapEditorLicense`:
 > - `editor.license` → `synapEditorLicense['editor.license']`
@@ -177,7 +175,7 @@ at all, a `403` answer, or a request that fails tells them apart (rows 3 to 5 be
 |---|---|---|
 | `Invalid License.` alert right after the page opens, no editor | `license.config.js` is still empty, or the key was not pasted exactly | Add your license, copied verbatim from the dashboard |
 | `Invalid License.` alert right after the page opens, URL is `127.0.0.1`, another IP, or `file://` | An Evaluation / Issue license is locked to the `localhost` hostname | Open `http://localhost:<port>` instead |
-| Editor appears, then ~5s later an `Invalid License.` alert and the editor disappears; no `load-check` request | `editor.license.load.api` is empty but your key is an Evaluation / Issue (LOAD-type) key | Paste both values from the dashboard, `load.api` included |
+| Editor appears, then ~5s later an `Invalid License.` alert and the editor disappears; no `load-check` request | `editor.license.load.api` is empty, but every synapeditor.com key (Evaluation and Production) is a LOAD-type key | Paste both values from the dashboard, `load.api` included |
 | Same alert after ~5s, and the `load-check` request answers `403` | The key is no longer valid. Issuing an Evaluation license again on synapeditor.com retires the previous key at once | Copy both blocks from the dashboard again and replace the old values |
 | Same alert after ~5s, and the `load-check` request fails (no response, blocked, or a network error) | The browser cannot reach `www.synapeditor.com` (offline, firewall, or proxy) | Allow `https://www.synapeditor.com` from this machine, then reload |
 | A *Server required* demo opens a "Server required" notice | That demo needs the separate demo server | See **Optional: server features** below |

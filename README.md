@@ -127,10 +127,10 @@ var synapEditorLicense = {
         company: 'Your Company Name',
         key: ['YOUR-LICENSE-KEY']
     },
-    // REQUIRED for an Evaluation / Issue license (LOAD-type key, verified online on
-    // every load). Leaving url empty lets the editor show for about 5 seconds, then
-    // it alerts "Invalid License." and disappears. Paste both values exactly as the dashboard printed them.
-    // A Production license verifies offline, so it may leave these empty.
+    // REQUIRED for every license from synapeditor.com, Evaluation and Production alike
+    // (LOAD-type key, verified online on every load). Leaving url empty lets the editor
+    // show for about 5 seconds, then it alerts "Invalid License." and disappears.
+    // Paste both values exactly as the dashboard printed them.
     'editor.license.load.api': {
         url: 'https://www.synapeditor.com/api/v1/load-check',
         apiKey: 'se_test_...'
@@ -147,7 +147,7 @@ var synapEditorLicense = {
 > | When the alert appears | Cause |
 > |---|---|
 > | Right after the page opens | `license.config.js` is still empty, the key was not pasted exactly, or you opened the demo over `127.0.0.1`, another IP, or `file://` instead of `localhost` |
-> | About 5 seconds later, and the editor disappears (no `load-check` request) | `editor.license.load.api` was left empty on an Evaluation / Issue license |
+> | About 5 seconds later, and the editor disappears (no `load-check` request) | `editor.license.load.api` was left empty (required for Evaluation and Production licenses alike) |
 > | About 5 seconds later, and `load-check` answers `403` | The key is no longer valid: issuing an Evaluation license again retires the previous key. Copy both blocks from the dashboard again |
 > | About 5 seconds later, and `load-check` fails | The browser cannot reach `www.synapeditor.com` (offline, firewall, or proxy) |
 

@@ -110,6 +110,7 @@ GEMINI_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-fl
 ```
 
 Endpoints: `/requestGPT`, `/requestGemini` (text), `/requestGPTImage` (image),
+`/requestImageEdit` (image editor AI tool, uses `GPT_IMAGE_API_KEY`),
 `/uploadFile` (image hosting). Generated/inserted images are uploaded via
 `editor.upload.image.api: '/uploadFile'`, so they are server-hosted (not base64).
 

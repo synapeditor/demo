@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('path');
-const { CONFIG, STATIC_ROOT, TEMP_ROOT } = require('./config');
+const { CONFIG, STATIC_ROOT, TEMP_ROOT, trustProxyValue } = require('./config');
 
 const uploadRoutes = require('./routes/upload');
 const importRoutes = require('./routes/import');
@@ -11,6 +11,12 @@ const aiRoutes = require('./routes/ai');
 const { notFound, errorHandler } = require('./errors');
 
 const app = express();
+
+// The AI limits count per caller IP (routes/ai.js); behind proxies that IP comes from
+// X-Forwarded-For only when this is set (server/.env TRUST_PROXY).
+if (CONFIG.TRUST_PROXY) {
+    app.set('trust proxy', trustProxyValue(CONFIG.TRUST_PROXY));
+}
 
 // =============================================================================
 // Proxy middleware (MUST be registered BEFORE bodyParser)

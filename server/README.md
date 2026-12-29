@@ -98,6 +98,26 @@ server/
   `503 AI_NOT_CONFIGURED` and an upstream failure `502 UPSTREAM_FAILED`, with the variable
   name and the upstream error in the server log only. `GEMINI_URL` carries its key in the
   address, so the upstream error string in particular must not go back to the caller.
+- **Image editor AI** - `/requestImageEdit` takes the 3.5.0 image editor's AI tool
+  (`imageEditor.config.ai.url`). It accepts only inline png data (`image`, `alphaMask`), a prompt
+  of up to 4000 characters and at most 4 results (`count`), works out the size for the enlarge
+  buttons (`scale`), and sends the image to the OpenAI image edit endpoint as multipart under
+  `GPT_IMAGE_API_KEY`; it answers `{ "images": [png data URL] }`. The editor shows `error` to the
+  user as it is, so this route's `error` is a sentence for the user in the `Accept-Language`
+  (Korean or English) that says nothing about the server. Change the endpoint, model or quality
+  with `GPT_IMAGE_EDIT_URL`, `GPT_IMAGE_EDIT_MODEL` (default `gpt-image-2`) and
+  `GPT_IMAGE_EDIT_QUALITY` (default `medium`). One result takes about 25 seconds.
+- **AI limits** - the AI routes bill the server's key for any caller, and CORS only keeps other
+  pages in a browser out, so a script could call them in a loop. Each caller (by IP) gets
+  `AI_LIMIT_PER_MINUTE` calls a minute across all AI routes (default 10), and `/requestImageEdit`
+  stops for everyone after `IMAGE_EDIT_LIMIT_PER_DAY` edits a day (default 200; a refused body is
+  not counted). Over a limit the answer is `429 RATE_LIMITED` with `Retry-After`. `0` turns a limit
+  off. The counts live in memory and start over when the server restarts. Behind proxies set
+  `TRUST_PROXY` to the number of hops in front (e.g. `2` for CloudFront then nginx), or every
+  visitor counts as the proxy's address and they all share one per-minute count (the server logs
+  this once when a forwarded request arrives). Do not set more hops than there are, or `true`:
+  a caller could then put any address in `X-Forwarded-For` and get a fresh count each time. The
+  same holds if the server port can be reached without going through the proxies.
 - **Collabo patch** — the patched image makes a disconnected collaborator disappear immediately
   (upstream waits ~30s). `docker/collabo-demo-patch.js` is loaded through `NODE_OPTIONS=--require`
   and wraps one y-websocket function, so no upstream file is replaced and a new base tag needs no

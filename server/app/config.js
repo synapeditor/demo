@@ -9,6 +9,19 @@ function envClean(v) {
     return v.trim().replace(/^['"]+/, '').replace(/['",\s]+$/, '');
 }
 
+// A whole number from .env, or the fallback when it is unset or not a number.
+function envInt(v, fallback) {
+    const n = Number.parseInt(envClean(v), 10);
+    return Number.isFinite(n) ? n : fallback;
+}
+
+// 'true'/'false', a hop count, or a value Express takes as is (e.g. 'loopback').
+function trustProxyValue(v) {
+    if (/^true$/i.test(v)) return true;
+    if (/^false$/i.test(v)) return false;
+    return /^\d+$/.test(v) ? Number(v) : v;
+}
+
 const CONFIG = {
     PORT: process.env.PORT || 3080,
     // Backends are reached by IP, not 'localhost': on Node 20+ 'localhost' tries ::1 and
@@ -22,6 +35,21 @@ const CONFIG = {
     GPT_URL: envClean(process.env.GPT_URL) || 'https://api.openai.com/v1/chat/completions',
     GPT_IMAGE_API_KEY: envClean(process.env.GPT_IMAGE_API_KEY) || envClean(process.env.GPT_API_KEY),
     GPT_IMAGE_URL: envClean(process.env.GPT_IMAGE_URL) || 'https://api.openai.com/v1/images/generations',
+    // Image editor AI tool (/requestImageEdit). Same key as the image channel.
+    GPT_IMAGE_EDIT_URL: envClean(process.env.GPT_IMAGE_EDIT_URL) || 'https://api.openai.com/v1/images/edits',
+    GPT_IMAGE_EDIT_MODEL: envClean(process.env.GPT_IMAGE_EDIT_MODEL) || 'gpt-image-2',
+    GPT_IMAGE_EDIT_QUALITY: envClean(process.env.GPT_IMAGE_EDIT_QUALITY) || 'medium',
+
+    // Ceilings on the AI routes, which spend the server's key for any caller. 0 turns one off.
+    // Per caller (by IP) per minute, across all AI routes.
+    AI_LIMIT_PER_MINUTE: envInt(process.env.AI_LIMIT_PER_MINUTE, 10),
+    // Image edits per day for everyone together: the costliest route, and a cap that holds
+    // even when the calls come from many addresses.
+    IMAGE_EDIT_LIMIT_PER_DAY: envInt(process.env.IMAGE_EDIT_LIMIT_PER_DAY, 200),
+    // Express 'trust proxy'. Behind proxies the caller's IP is in X-Forwarded-For, and this
+    // says how many hops to trust (e.g. 2 for CloudFront then nginx). Unset, every call
+    // counts as the address that connected, so all visitors behind one proxy share a count.
+    TRUST_PROXY: envClean(process.env.TRUST_PROXY),
 
     // Extensions /uploadFile accepts. The uploaded file is served back from this
     // same origin under /tmp, so anything the browser would run as a page (.html,
@@ -74,6 +102,7 @@ const WORK_DIR = path.resolve(TEMP_ROOT, 'work');
 
 module.exports = {
     CONFIG,
+    trustProxyValue,
     UPLOAD_ALLOWED_EXTENSIONS,
     BASE_DIR,
     REPO_ROOT,

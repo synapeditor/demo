@@ -25,7 +25,7 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Clear Formatting</h1>
-            <p class="desc">Remove all inline formatting from the selected area and revert to the default text style.</p>
+            <p class="desc">Remove fonts, sizes, colors and highlights from the selection in one click, and go back to the default text style.</p>
             <div class="demo-meta">
                 <span class="pill">toolbar: bold · italic · fontColor · fontBackgroundColor · removeRunStyle</span>
             </div>
@@ -33,12 +33,15 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Clear Formatting</h2>
-                <p>Quickly strip a tangle of fonts, sizes, colors, highlights, and decorations back to the default — handy after pasting from an external document.</p>
-                <p><span style="font-family: Georgia, serif; font-size: 19px; color: #c0392b; background: #fff4a3; font-weight: 700; text-decoration: underline;">Serif, large, red, highlighted, bold, underlined.</span> <span style="font-style: italic; color: #0a7d99; text-decoration: line-through;">Italic, teal, struck through.</span> <span style="font-family: 'Courier New', monospace; background: #e8f6f6; letter-spacing: 1px;">Monospaced, spaced out, tinted.</span></p>
-                <p><span style="font-family: 'Trebuchet MS', sans-serif; font-size: 15px; color: #7a4fd6; text-transform: uppercase; letter-spacing: .5px;">Uppercased violet lettering.</span> <span style="color:#16181b;">Normal text with a footnote<sup style="color:#c0392b;">[1]</sup> and a formula H<sub style="color:#0a7d99;">2</sub>O.</span> <span style="background: linear-gradient(transparent 58%, #ffe08a 58%);">A marker-pen highlight under the words.</span></p>
-                <p style="color:#6b727b;font-size:13px;">↑ Select the two styled paragraphs and click <strong>Clear Formatting</strong> to get ↓ the plain result below.</p>
-                <p>Serif, large, red, highlighted, bold, underlined. Italic, teal, struck through. Monospaced, spaced out, tinted. Uppercased violet lettering. Normal text with a footnote[1] and a formula H2O. A marker-pen highlight under the words.</p>
+                <h2 style="color:#0f172a;">Meeting notes, pasted from four places</h2>
+                <p style="margin:0 0 14px;color:#475569;">Each paragraph below came from a different source and brought its own look with it.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> select all the notes under this box and click <strong>Clear Formatting</strong>, the last button in the toolbar. The words stay and the mixed styles go.</p></div>
+                <p><span style="font-family:Georgia, serif;font-size:15pt;color:#c0392b;font-weight:700;">From an email:</span> <span style="font-family:Georgia, serif;font-size:15pt;color:#c0392b;">the beta release stays on June 20.</span></p>
+                <p><span style="font-family:'Courier New', monospace;background-color:#fff4a3;">From a chat: the API review found two breaking changes.</span></p>
+                <p><span style="font-family:'Trebuchet MS', sans-serif;font-size:9pt;color:#7a4fd6;font-style:italic;text-decoration:underline;">From a web page: add a "skip tour" option to step 2 of onboarding.</span></p>
+                <p><span style="font-size:18pt;color:#0a7d99;background-color:#e8f6f6;font-weight:700;">From a slide: </span><span style="font-size:18pt;color:#0a7d99;text-decoration:line-through;">feature freeze on June 10</span> <span style="font-size:18pt;color:#0a7d99;">June 12.</span></p>
+                <h3 style="color:#0f172a;">Clear only a part</h3>
+                <p>You do not have to clear everything. Select just <span style="background-color:#ffe08a;color:#c0392b;font-weight:700;">these loud words</span> and the rest of the sentence keeps its <strong>bold</strong> and <em>italic</em>.</p>
             </div>
         </div>
 

@@ -29,72 +29,18 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Table</h1>
-            <p class="desc">Insert and style tables — templates, captions, cell fills, borders, padding, alignment, merge/split, and conditional formatting.</p>
+            <p class="desc">Tables that work like a spreadsheet: live formulas, number formats and conditional formatting, plus merging, borders and ready-made styles.</p>
             <div class="demo-meta">
-                <span class="pill">toolbar: table · tableStyle · tableProperties · conditionalFormatting · fill · borderColor · mergeCell</span>
+                <span class="pill">toolbar: table · tableProperties · conditionalFormatting · fill · borderColor · mergeCell</span>
                 <span class="pill">config: editor.table.handle</span>
             </div>
         </div>
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Table Showcase</h2>
-                <p>Click inside any table to reveal the cell toolbar and hover-handles, or use the toolbar buttons above. The three tables below show what the editor can express — styles &amp; captions, cell formatting, and data emphasis.</p>
-
-                <h3>1. Table style &amp; caption</h3>
-                <table style="border-collapse:collapse;width:100%;font-size:14px;">
-                    <caption style="caption-side:top;text-align:left;font-weight:700;color:#16181b;padding:0 0 10px;font-size:14px;">Table 1 · Team roster — header row with banded rows</caption>
-                    <thead>
-                        <tr>
-                            <th style="padding:11px 14px;text-align:left;font-weight:700;color:#16181b;border-bottom:2px solid #d7dce2;">Name</th>
-                            <th style="padding:11px 14px;text-align:left;font-weight:700;color:#16181b;border-bottom:2px solid #d7dce2;">Role</th>
-                            <th style="padding:11px 14px;text-align:left;font-weight:700;color:#16181b;border-bottom:2px solid #d7dce2;">Team</th>
-                            <th style="padding:11px 14px;text-align:right;font-weight:700;color:#16181b;border-bottom:2px solid #d7dce2;">Years</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Jamie Park</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Engineer</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Editor Core</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;text-align:right;">6</td>
-                        </tr>
-                        <tr style="background:#f6f8fa;">
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Sora Kim</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Designer</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">UX</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;text-align:right;">4</td>
-                        </tr>
-                        <tr>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Min Lee</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">PM</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Platform</td>
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;text-align:right;">8</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p style="color:#6b727b;font-size:13px;">Try the <strong>Table Style</strong> button to swap templates, or <strong>Table Properties</strong> to edit the caption.</p>
-
-                <h3>2. Cell formatting — merge, borders, fills, alignment</h3>
-                <table style="border-collapse:collapse;width:100%;font-size:14px;">
-                    <tbody>
-                        <tr>
-                            <td colspan="3" style="border:2px dashed #808080;background:#646464;color:#fff;padding:10px;text-align:center;font-weight:600;">Merged header across three columns (colspan = 3)</td>
-                        </tr>
-                        <tr>
-                            <td rowspan="2" style="border:1px solid #16181b;background:#39b6b8;color:#fff;padding:10px;text-align:center;vertical-align:middle;font-weight:600;">Merged down<br>(rowspan = 2)</td>
-                            <td style="border:1px solid #16181b;padding:8px 10px;text-align:left;vertical-align:top;">Solid border · top-left aligned</td>
-                            <td style="border:1px dotted #c0392b;padding:8px 10px;text-align:right;vertical-align:bottom;">Dotted red border · bottom-right aligned</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #d7dce2;background:#fff4a3;padding:16px;text-align:center;">Yellow fill · extra padding · centered</td>
-                            <td style="border:1px solid #d7dce2;background:#e8f6f6;padding:8px 10px;text-align:center;vertical-align:middle;">Tinted fill · middle</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p style="color:#6b727b;font-size:13px;">Select cells and use <strong>Fill</strong>, <strong>Border Color</strong>, <strong>Line Style</strong>, <strong>Merge</strong>, and <strong>Split</strong> in the toolbar.</p>
-
-                <h3>3. Formulas, number formats &amp; conditional formatting</h3>
+                <h2 style="color:#0f172a;">Tables that work like a spreadsheet</h2>
+                <p style="margin:0 0 14px;color:#475569;">Change a number and the totals follow. Colors can change by themselves too.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click a cell in the H1 or H2 column, type a new number, and press <strong>Tab</strong>. The Total column and the bottom row are calculated again.</p></div>
                 <table style="border-collapse: collapse; vertical-align: text-bottom; line-height: 1.4; width: 100%; display: inline-table; word-break: break-all;" data-conditional-formatting-list="N4IgbiBcCMA0IBsoG1QCcogC4FMAeWAkgM4CieAhgMZYICeI8AJlAHYCuCC8AZiiAHlWAAixpqAaxABdeAAdMwMBQTscAX2EAyYQB0Q+gLwByIaPFUJxxiGKYqAewQO0kYWgDmAIwAUAJj9YYWgABjhhAFY-AEoAbi9JDzQHdlYmAFpHZ1d3b38-EKC-KKKAZmg4mypMADFSyBqIkHVYdExcAhJyaloGZjZObhA+SGQQAEEsdwBLYilZEAVIECUVNU0dfSNjSZm563g7ZayXN09faAjSooB2W7iEyySUtMynU9zfYoAWIr8ANj+-0q8GqyzqDSa6mk6iAA" data-template-id="1">
                     <colgroup>
                         <col style="width: 24%;">
@@ -152,7 +98,28 @@
                         </tr>
                     </tbody>
                 </table>
-                <p style="color:#6b727b;font-size:13px;">The <strong>Total</strong> row and column use live <code>SUM</code> formulas; <strong>YoY</strong> uses a percent number format; and <strong>Status</strong> is driven by a <strong>conditional-formatting</strong> rule — green for <em>On track</em>, red for <em>At risk</em>. (Each status cell carries <code>data-formula-text</code>, <code>data-number-format-*</code>, and <code>data-original-style</code>.)</p>
+                <p style="color:#64748b;font-size:10pt;">Total uses =SUM(). Status uses =IF() on the YoY column, and its color comes from a conditional formatting rule. Type = in any cell to write your own formula.</p>
+                <h3 style="color:#0f172a;">Merge cells and draw borders</h3>
+                <p>Select several cells and use <strong>Merge Cell</strong> or <strong>Split Cell</strong>. Fill, border color and line style work on the selected cells.</p>
+                <table style="border-collapse:collapse;width:100%;">
+                    <caption style="caption-side:top;text-align:left;font-weight:700;padding:0 0 8px;">Training week, June 8 to 10</caption>
+                    <tbody>
+                        <tr><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#2c9698;color:#ffffff;font-weight:700;text-align:center;">Time</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#2c9698;color:#ffffff;font-weight:700;text-align:center;">Monday</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#2c9698;color:#ffffff;font-weight:700;text-align:center;">Tuesday</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#2c9698;color:#ffffff;font-weight:700;text-align:center;">Wednesday</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:10px 12px;text-align:center;">10:00</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#eaf8f8;text-align:center;">Editor basics</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#fff7e0;text-align:center;vertical-align:middle;" rowspan="2">Hands-on workshop</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#eaf8f8;text-align:center;">Tables</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:10px 12px;text-align:center;">14:00</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#eaf8f8;text-align:center;">Styles</td><td style="border:1px solid #cbd5e1;padding:10px 12px;background-color:#eaf8f8;text-align:center;">Forms</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:10px 12px;text-align:center;">16:00</td><td style="border:2px dashed #c0392b;padding:10px 12px;text-align:center;" colspan="3">Questions and answers, open to everyone</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="color:#0f172a;">Start from a plain table</h3>
+                <p>Click inside this table, open <strong>Table Properties</strong>, and choose a look on the <strong>Style &amp; Title Cell</strong> tab.</p>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #cbd5e1;padding:8px 12px;">Name</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Role</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Team</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:8px 12px;">Jane</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Product manager</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Platform</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:8px 12px;">Minho</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Engineer</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Editor</td></tr>
+                        <tr><td style="border:1px solid #cbd5e1;padding:8px 12px;">Sara</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Designer</td><td style="border:1px solid #cbd5e1;padding:8px 12px;">Onboarding</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -175,7 +142,7 @@
 <span class="kw">var</span> <span class="var">config</span> <span class="punc">=</span> <span class="fn">Object.assign</span><span class="punc">(</span><span class="punc">{</span><span class="punc">}</span><span class="punc">,</span> <span class="var">synapEditorLicense</span><span class="punc">,</span> <span class="var">synapEditorConfig</span><span class="punc">,</span> <span class="punc">{</span>
     <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span>
         <span class="str">'new'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
-        <span class="str">'table'</span><span class="punc">,</span> <span class="str">'tableStyle'</span><span class="punc">,</span> <span class="str">'tableProperties'</span><span class="punc">,</span> <span class="str">'conditionalFormatting'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
+        <span class="str">'table'</span><span class="punc">,</span> <span class="str">'tableProperties'</span><span class="punc">,</span> <span class="str">'conditionalFormatting'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
         <span class="str">'fill'</span><span class="punc">,</span> <span class="str">'borderColor'</span><span class="punc">,</span> <span class="str">'lineStyle'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
         <span class="str">'mergeCell'</span><span class="punc">,</span> <span class="str">'splitCell'</span>
     <span class="punc">]</span><span class="punc">,</span>
@@ -196,7 +163,7 @@
         var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {
             'editor.toolbar': [
                 'new', '|',
-                'table', 'tableStyle', 'tableProperties', 'conditionalFormatting', '|',
+                'table', 'tableProperties', 'conditionalFormatting', '|',
                 'fill', 'borderColor', 'lineStyle', '|',
                 'mergeCell', 'splitCell'
             ],
@@ -206,10 +173,14 @@
         window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
 
         function copyCode(btn) {
-            var code = "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
+            var code = "// Formulas / number formats / conditional formatting need these externals in <head>,\n" +
+                "// loaded BEFORE synapeditor.min.js:\n" +
+                "//   externals/formulaParser/formula-parser.min.js\n" +
+                "//   externals/SEDocModelParser/SEDocModelParser.min.js\n" +
+                "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
                 "    'editor.toolbar': [\n" +
                 "        'new', '|',\n" +
-                "        'table', 'tableStyle', 'tableProperties', 'conditionalFormatting', '|',\n" +
+                "        'table', 'tableProperties', 'conditionalFormatting', '|',\n" +
                 "        'fill', 'borderColor', 'lineStyle', '|',\n" +
                 "        'mergeCell', 'splitCell'\n" +
                 "    ],\n" +

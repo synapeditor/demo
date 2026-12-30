@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Auto-fill | Synap Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="../../assets/synapeditor-icon.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script src="../../license.config.js"></script>
+    <script src="../../synapeditor.config.js"></script>
+    <!-- Table formulas in the quote need these two. Must load BEFORE synapeditor.min.js. -->
+    <script src="https://cdn.synapeditor.com/latest/externals/formulaParser/formula-parser.min.js"></script>
+    <script src="https://cdn.synapeditor.com/latest/externals/SEDocModelParser/SEDocModelParser.min.js"></script>
+    <script src="https://cdn.synapeditor.com/latest/synapeditor.min.js"></script>
+    <script src="https://cdn.synapeditor.com/latest/plugins/icons/basicColorIcons.js"></script>
+    <link rel="stylesheet" href="https://cdn.synapeditor.com/latest/synapeditor.min.css">
+    <style>
+        .fill-panel { box-sizing: border-box; width: 90%; max-width: 1180px; margin: 0 auto 18px; padding: 18px 20px;
+            border: 1px solid var(--se-border); background: var(--se-surface); box-shadow: var(--se-shadow); text-align: left; }
+        #editorWrapper + .fill-panel { margin: 18px auto 0; }
+        .fill-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .fill-head h2 { margin: 0; font-size: 16px; }
+        .fill-btn { min-height: 40px; padding: 0 20px; border: 0; border-radius: 100px; background: #237b7d; color: #fff;
+            font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .fill-btn:hover { filter: brightness(.92); }
+        .fill-btn[disabled] { background: #64748b; cursor: not-allowed; }
+        .fill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .fill-grid label { font-size: 12px; font-weight: 600; color: var(--se-text-muted); }
+        .fill-panel input { box-sizing: border-box; width: 100%; min-width: 0; margin-top: 4px; padding: 8px 10px;
+            border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--se-text); font: inherit; font-size: 14px; }
+        .fill-panel input[readonly] { background: #f1f5f9; }
+        .fill-items { width: 100%; margin-top: 16px; border-collapse: collapse; }
+        .fill-items th { padding: 0 4px 2px; text-align: left; font-size: 12px; color: var(--se-text-muted); }
+        .fill-items td { padding: 0 4px 6px; }
+        .fill-items input { margin-top: 0; }
+        @media (max-width: 640px) { .fill-panel { width: 100%; } .fill-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a href="../../index.html" class="back">← Examples</a>
+        <a href="../../index.html" class="brand">
+            <img class="brand-logo" src="../../assets/synapeditor-logo.png" alt="Synap Editor">
+            <span class="ptag">DEMO</span>
+        </a>
+    </header>
+
+    <main class="demo-shell">
+        <div class="demo-head">
+            <span class="kicker">Feature</span>
+            <h1>Form Auto-fill</h1>
+            <p class="desc">Fill a form in the document from your own data, and read the finished values back. Here the form is a price quote.</p>
+            <div class="demo-meta">
+                <span class="pill">api: setTextBySelectors · getTextBySelectors · reload</span>
+            </div>
+        </div>
+
+        <section class="fill-panel" aria-labelledby="fillTitle">
+            <div class="fill-head">
+                <h2 id="fillTitle">1. Your data</h2>
+                <button class="fill-btn" id="fillBtn" type="button" disabled>Fill the quote</button>
+            </div>
+            <div class="fill-grid">
+                <label>Quote No.<input id="in-number" type="text" value="Q-2026-1208"></label>
+                <label>Customer<input id="in-client" type="text" value="ABC Corporation"></label>
+                <label>Contact<input id="in-contact" type="text" value="Alex Kim"></label>
+                <label>Phone<input id="in-phone" type="text" value="+82-2-1234-5678"></label>
+                <label>Email<input id="in-email" type="text" value="alex.kim@example.com"></label>
+                <label>Address<input id="in-address" type="text" value="3F, 10 Example-ro, Jung-gu, Seoul"></label>
+            </div>
+            <table class="fill-items">
+                <thead><tr><th scope="col">Item</th><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Unit price ($)</th></tr></thead>
+                <tbody>
+                    <tr><td><input id="in-item1" type="text" value="Business laptop" aria-label="Item, row 1"></td><td><input id="in-spec1" type="text" value="15-inch / 16 GB / 512 GB" aria-label="Description, row 1"></td><td><input id="in-qty1" type="text" value="10" aria-label="Qty, row 1"></td><td><input id="in-price1" type="text" value="1,100" aria-label="Unit price ($), row 1"></td></tr>
+                    <tr><td><input id="in-item2" type="text" value="Monitor" aria-label="Item, row 2"></td><td><input id="in-spec2" type="text" value="27-inch QHD" aria-label="Description, row 2"></td><td><input id="in-qty2" type="text" value="10" aria-label="Qty, row 2"></td><td><input id="in-price2" type="text" value="250" aria-label="Unit price ($), row 2"></td></tr>
+                    <tr><td><input id="in-item3" type="text" value="Docking station" aria-label="Item, row 3"></td><td><input id="in-spec3" type="text" value="USB-C 12-in-1" aria-label="Description, row 3"></td><td><input id="in-qty3" type="text" value="10" aria-label="Qty, row 3"></td><td><input id="in-price3" type="text" value="140" aria-label="Unit price ($), row 3"></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div id="editorWrapper">
+            <div id="synapEditor">
+                <div class="se-contents" style="box-sizing: content-box; font-family: Arial; font-size: 11pt; line-height: 1.2;" data-document-fixed-width="false"><div class="se-para-div se-scrollbox"><table class="se-responsive" style="vertical-align: text-bottom; border-collapse: collapse; line-height: normal; width: 100%; display: inline-table; word-break: break-all;" data-template-id="Basic"><colgroup><col style="width: 13.5%;"><col style="width: 36.5%;"><col style="width: 13.5%;"><col style="width: 36.5%;"></colgroup><tbody><tr><td style="text-align: center; padding: 4px 6px; border-style: none; word-break: break-word; vertical-align: middle;" colspan="4"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-size: 22pt; font-weight: 700;">QUOTATION</span></p><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word; margin-bottom: 8px;"><span style="font-family: Arial; font-size: 11pt; color: rgb(89, 89, 89);">Price Quote</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 28px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Quote No.</span></p></td><td id="quote-number" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Date</span></p></td><td id="quote-date" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 28px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Customer</span></p></td><td id="quote-client" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Contact</span></p></td><td id="quote-contact" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 28px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Phone</span></p></td><td id="quote-phone" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Email</span></p></td><td id="quote-email" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 28px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Address</span></p></td><td id="quote-address" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" colspan="3"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 28px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Valid Until</span></p></td><td id="quote-valid" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Supplier</span></p></td><td style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">Example Trading Co. / +82-2-000-0000</span></p></td></tr></tbody></table><span class="se-zws-run"><br></span></div><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word; margin-top: 10px; margin-bottom: 6px;"><span style="font-family: Arial;">We are pleased to submit the following quotation.</span></p><div class="se-para-div se-scrollbox"><table class="se-responsive" style="vertical-align: text-bottom; border-collapse: collapse; line-height: normal; width: 100%; display: inline-table; word-break: break-all;" data-template-id="Basic" data-conditional-formatting-list="N4IgbiBcCMA0IBsoG1QCcogOZoKYEMAXXNAFQAt8A7AeTQFEBHAV3yXgDMURoAGf3iAC68AA6ZgYNs1wBfAHwBePgJDwAzpgBG+AMYBrHAHtmVACYBaXUYRG0kAAQBiAGIv6vAEIAmANxqQXUwXAGZIFwBWEFlYdEwcAmIySloGFjYArkhkHgjVERBxSBBJaTklaDz+AM1i61t7ZwAREO8XNv94IOKAYTgXAA5ooVkgA"><colgroup><col style="width: 6.2%;"><col style="width: 24.9%;"><col style="width: 22.1%;"><col style="width: 9.3%;"><col style="width: 17.7%;"><col style="width: 19.8%;"></colgroup><tbody><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 34px;" colspan="2"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Total Amount (incl. tax)</span></p></td><td id="quote-total" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="F8" data-number-format-id="164" data-number-format-code="$#,##0.00" colspan="4"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-size: 14pt; font-weight: 700;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">No.</span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Item</span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Description</span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Qty</span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Unit Price ($)</span></p></td><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Amount</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">1</span></p></td><td id="quote-item1" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-spec1" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-qty1" style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td id="quote-price1" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="D3*E3" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">2</span></p></td><td id="quote-item2" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-spec2" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-qty2" style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td id="quote-price2" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="D4*E4" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">3</span></p></td><td id="quote-item3" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-spec3" style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;" class="se-zws-run"><br></span></p></td><td id="quote-qty3" style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td id="quote-price3" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">0</span></p></td><td style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="D5*E5" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);" colspan="5"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Subtotal</span></p></td><td id="quote-subtotal" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="SUM(F3:F5)" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);" colspan="5"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Tax (10%)</span></p></td><td id="quote-tax" style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="F6*0.1" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">$0.00</span></p></td></tr><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242);" colspan="5"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Total</span></p></td><td style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" data-formula-text="F6+F7" data-number-format-id="164" data-number-format-code="$#,##0.00"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">$0.00</span></p></td></tr></tbody></table><span class="se-zws-run"><br></span></div><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word; margin-top: 6px;"><span style="font-family: Arial; font-size: 9pt; color: rgb(89, 89, 89);">※ Conditional formatting: an item amount of $10,000 or more gets an orange background, and a total of $15,000 or more turns the total red. Try changing a quantity or price.</span></p><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><br></p><div class="se-para-div se-scrollbox"><table class="se-responsive" style="vertical-align: text-bottom; border-collapse: collapse; line-height: normal; width: 100%; display: inline-table; word-break: break-all;" data-template-id="Basic"><colgroup><col style="width: 13.5%;"><col style="width: 86.5%;"></colgroup><tbody><tr><td style="text-align: center; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle; background-color: rgb(242, 242, 242); height: 56px;"><p style="text-align: center; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial; font-weight: 700;">Notes</span></p></td><td style="text-align: left; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;"><p style="text-align: left; margin: 0px; display: block; overflow-wrap: break-word;"><span style="font-family: Arial;">Delivery: within 2 weeks of order / Payment: net 30 days</span></p></td></tr><tr><td style="text-align: right; padding: 4px 6px; border-color: rgb(0, 0, 0); border-style: solid; border-width: 1px; word-break: break-word; vertical-align: middle;" colspan="2"><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word; margin-top: 10px;"><span style="font-family: Arial; font-weight: 700;">Example&nbsp;Trading&nbsp;Co.&nbsp;&nbsp;Authorized&nbsp;Signature</span></p><p style="text-align: right; margin: 0px; display: block; overflow-wrap: break-word; margin-top: 4px; margin-bottom: 10px;"><span style="font-family: Arial; font-size: 9pt; color: rgb(89, 89, 89);">1 Example Street, Seoul</span></p></td></tr></tbody></table><span class="se-zws-run"><br></span></div><p><br></p></div>
+            </div>
+        </div>
+
+        <section class="fill-panel" aria-labelledby="readTitle">
+            <div class="fill-head">
+                <h2 id="readTitle">2. Values read from the document</h2>
+                <button class="fill-btn" id="readBtn" type="button" disabled>Read the quote</button>
+            </div>
+            <div class="fill-grid" aria-live="polite">
+                <label>Quote No.<input id="out-number" type="text" value="" readonly></label>
+                <label>Customer<input id="out-client" type="text" value="" readonly></label>
+                <label>Contact<input id="out-contact" type="text" value="" readonly></label>
+                <label>Subtotal<input id="out-subtotal" type="text" value="" readonly></label>
+                <label>Tax<input id="out-tax" type="text" value="" readonly></label>
+                <label>Total amount<input id="out-total" type="text" value="" readonly></label>
+            </div>
+        </section>
+
+        <section class="code-section" id="codeExample">
+            <div class="code-head">
+                <h3>Configuration</h3>
+                <span class="meta">api: fill and read by selector</span>
+                <button class="copy-btn" type="button" onclick="copyCode(this)">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="5" y="5" width="9" height="9" rx="1.2"/>
+                        <path d="M3 11V3a1 1 0 0 1 1-1h7"/>
+                    </svg>
+                    <span class="label">Copy</span>
+                </button>
+            </div>
+            <div class="code-block"><pre><span class="com">// The table formulas in the quote need these externals in &lt;head&gt;,</span>
+<span class="com">// loaded BEFORE synapeditor.min.js:</span>
+<span class="com">//   externals/formulaParser/formula-parser.min.js</span>
+<span class="com">//   externals/SEDocModelParser/SEDocModelParser.min.js</span>
+
+<span class="kw">var</span> <span class="var">editor</span> <span class="punc">=</span> <span class="kw">new</span> <span class="fn">SynapEditor</span><span class="punc">(</span><span class="str">'synapEditor'</span><span class="punc">,</span> <span class="var">config</span><span class="punc">,</span> <span class="var">quoteHtml</span><span class="punc">)</span><span class="punc">;</span>
+
+<span class="com">// Fill: each cell in the quote has an id, such as &lt;td id="quote-client"&gt;</span>
+<span class="var">editor</span><span class="punc">.</span><span class="fn">setTextBySelectors</span><span class="punc">(</span><span class="punc">[</span>
+    <span class="punc">{</span> <span class="var">selector</span><span class="punc">:</span> <span class="str">'#quote-client'</span><span class="punc">,</span> <span class="var">text</span><span class="punc">:</span> <span class="str">'ABC Corporation'</span> <span class="punc">}</span><span class="punc">,</span>
+    <span class="punc">{</span> <span class="var">selector</span><span class="punc">:</span> <span class="str">'#quote-qty1'</span><span class="punc">,</span> <span class="var">text</span><span class="punc">:</span> <span class="str">'10'</span> <span class="punc">}</span><span class="punc">,</span>
+    <span class="punc">{</span> <span class="var">selector</span><span class="punc">:</span> <span class="str">'#quote-price1'</span><span class="punc">,</span> <span class="var">text</span><span class="punc">:</span> <span class="str">'1,100'</span> <span class="punc">}</span>
+<span class="punc">]</span><span class="punc">)</span><span class="punc">;</span>
+<span class="var">editor</span><span class="punc">.</span><span class="fn">reload</span><span class="punc">(</span><span class="bool">true</span><span class="punc">)</span><span class="punc">;</span> <span class="com">// calculate the table formulas again</span>
+
+<span class="com">// Read: the totals are the values the document calculated</span>
+<span class="kw">var</span> <span class="var">values</span> <span class="punc">=</span> <span class="var">editor</span><span class="punc">.</span><span class="fn">getTextBySelectors</span><span class="punc">(</span><span class="punc">[</span><span class="str">'#quote-client'</span><span class="punc">,</span> <span class="str">'#quote-subtotal'</span><span class="punc">,</span> <span class="str">'#quote-total'</span><span class="punc">]</span><span class="punc">)</span><span class="punc">;</span></pre></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© Synapsoft Corp. Synap Editor</span>
+    </footer>
+
+    <script>
+        var CUSTOMER = ['number', 'client', 'contact', 'phone', 'email', 'address'];
+        var ITEMS = ['item', 'spec', 'qty', 'price'];
+        var RESULT = ['number', 'client', 'contact', 'subtotal', 'tax', 'total'];
+        var fillBtn = document.getElementById('fillBtn');
+        var readBtn = document.getElementById('readBtn');
+
+        function inputValue(key) { return document.getElementById('in-' + key).value; }
+        // YYYY-MM-DD in the visitor's time zone, a number of days from today.
+        function dateAfter(days) {
+            var d = new Date();
+            d.setDate(d.getDate() + days);
+            return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        }
+
+        fillBtn.addEventListener('click', function () {
+            var keys = CUSTOMER.slice();
+            [1, 2, 3].forEach(function (row) {
+                ITEMS.forEach(function (name) { keys.push(name + row); });
+            });
+            var data = keys.map(function (key) { return { selector: '#quote-' + key, text: inputValue(key) }; });
+            data.push({ selector: '#quote-date', text: dateAfter(0) }, { selector: '#quote-valid', text: dateAfter(7) });
+            window.editor.setTextBySelectors(data);
+            // setTextBySelectors only changes the text. Reload the document to calculate the formulas.
+            window.editor.reload(true);
+        });
+
+        readBtn.addEventListener('click', function () {
+            var texts = window.editor.getTextBySelectors(RESULT.map(function (key) { return '#quote-' + key; }));
+            RESULT.forEach(function (key, i) { document.getElementById('out-' + key).value = texts[i] || ''; });
+        });
+
+        window.SynapEditorInitialized = function () {
+            fillBtn.disabled = false;
+            readBtn.disabled = false;
+        };
+        var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {
+            'editor.initFocus': false,
+            'editor.toolbar': [
+                'undo', 'redo', '|',
+                'bold', 'italic', 'underline', '|',
+                'fontColor', 'fontBackgroundColor', '|',
+                'align', 'table'
+            ]
+        });
+        window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
+
+        function copyCode(btn) {
+            var code = "// The table formulas in the quote need these externals in <head>,\n" +
+                "// loaded BEFORE synapeditor.min.js:\n" +
+                "//   externals/formulaParser/formula-parser.min.js\n" +
+                "//   externals/SEDocModelParser/SEDocModelParser.min.js\n" +
+                "\n" +
+                "var editor = new SynapEditor('synapEditor', config, quoteHtml);\n" +
+                "\n" +
+                "// Fill: each cell in the quote has an id, such as <td id=\"quote-client\">\n" +
+                "editor.setTextBySelectors([\n" +
+                "    { selector: '#quote-client', text: 'ABC Corporation' },\n" +
+                "    { selector: '#quote-qty1', text: '10' },\n" +
+                "    { selector: '#quote-price1', text: '1,100' }\n" +
+                "]);\n" +
+                "editor.reload(true); // calculate the table formulas again\n" +
+                "\n" +
+                "// Read: the totals are the values the document calculated\n" +
+                "var values = editor.getTextBySelectors(['#quote-client', '#quote-subtotal', '#quote-total']);";
+            navigator.clipboard.writeText(code).catch(function () {});
+            btn.classList.add('copied');
+            btn.querySelector('.label').textContent = 'Copied';
+            setTimeout(function () {
+                btn.classList.remove('copied');
+                btn.querySelector('.label').textContent = 'Copy';
+            }, 1400);
+        }
+    </script>
+    <script src="/assets/sidebar.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@
         <div class="demo-head">
             <span class="kicker">Editor Mode</span>
             <h1>Iframe mode</h1>
-            <p class="desc">Isolates the editor content area in an iframe, preventing interference from the host page's CSS and scripts.</p>
+            <p class="desc">Run the editing area in its own frame, so that the styles of your page and the styles of the document do not mix.</p>
             <div class="demo-meta">
                 <span class="pill">mode: iframe</span>
                 <span class="pill">isolated DOM</span>
@@ -50,24 +50,39 @@
         </div>
 
         <div class="iso-callout" style="padding:12px 16px;border:1px dashed #e0a400;border-radius:8px;background:#fffaf0;color:#7a5b00;font-size:14px;line-height:1.5;">
-            <strong>Isolation test —</strong> this page injects a hostile global rule into the <em>host</em> document:
+            <strong>Isolation test:</strong> this page deliberately adds a bad style rule that would turn the document red and change its font:
             <code style="background:#fff;padding:1px 5px;border-radius:4px;">.se-contents, .se-contents * { color: #d11; font-family: 'Comic Sans MS'; }</code>.
-            Because iframe mode sandboxes the editor, the content below stays black and keeps its default font — the rule never reaches it.
-            Set <code style="background:#fff;padding:1px 5px;border-radius:4px;">'enable': false</code> in the config and the same rule would bleed straight into the editor text.
+            The editing area has its own frame, so the rule does not reach the document below.
+            Set <code style="background:#fff;padding:1px 5px;border-radius:4px;">'enable': false</code> in the config to see the rule take effect.
         </div>
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Iframe Mode</h2>
-                <p>This content area is rendered inside an iframe. The host page's global CSS, scripts, and events cannot penetrate it.</p>
-                <h3>Advantages</h3>
+                <h2 style="color:#0f172a;">Quarterly team update</h2>
+                <p style="margin:0 0 14px;color:#475569;">The text below keeps its own font and colors, whatever the page around it does.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> compare this text with the rule in the yellow box above. It asks for red Comic Sans, and the document ignores it.</p></div>
+                <h3 style="color:#0f172a;">Highlights</h3>
                 <ul>
-                    <li><strong>Style isolation</strong> — The host page's reset CSS, fonts, and margins do not affect the content.</li>
-                    <li><strong>Independent scroll</strong> — The editor content scrolls separately without disrupting the page layout.</li>
-                    <li><strong>Security</strong> — User input is not directly coupled with the host DOM, reducing XSS risks.</li>
+                    <li>The new onboarding flow is live for all customers.</li>
+                    <li>Average page load time is down by 35 percent.</li>
+                    <li>Two engineers joined the platform team.</li>
                 </ul>
-                <h3>Notes</h3>
-                <p>This very paragraph sits inside the iframe, so the page's red Comic Sans rule above has no effect here. Disable iframe mode and it would.</p>
+                <h3 style="color:#0f172a;">Numbers</h3>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Metric</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Q2</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Q3</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Active users</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;">12,400</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;">15,900</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Support tickets</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;">840</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:right;">610</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="color:#0f172a;">Next quarter</h3>
+                <p>We will focus on search quality and on making the mobile editor faster. Each team will share a short plan in the first week.</p>
+                <h3 style="color:#0f172a;">When to use it</h3>
+                <ul>
+                    <li>Your site has global styles for headings, tables or links.</li>
+                    <li>The document must look the same on every page that shows it.</li>
+                    <li>You want the document to scroll on its own.</li>
+                </ul>
             </div>
         </div>
 

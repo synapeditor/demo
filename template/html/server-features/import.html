@@ -30,7 +30,7 @@
         <div class="demo-head">
             <span class="kicker">Server Feature</span>
             <h1>Import</h1>
-            <p class="desc">Open Office documents into the editor. <strong>Open</strong> sends the file to <code>/importDoc</code> for conversion; images inside the document are uploaded via <code>/uploadFile</code> so they render — so the upload API is required for imported images to appear.</p>
+            <p class="desc">Open Word, Excel and PowerPoint files in the editor. Fonts, tables, colors and pictures come along.</p>
             <div class="demo-meta">
                 <span class="pill">server: converter-api</span>
                 <span class="pill">api: /importDoc · /uploadFile</span>
@@ -39,9 +39,25 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Import a Document</h2>
-                <p>Click <strong>Open</strong> in the toolbar and choose a <code>.docx</code>, <code>.xlsx</code>, or <code>.pptx</code> file to load it here — including its images.</p>
-                <p>Requires the demo server and the <code>converter-api</code> container (HWP/HWPX is not supported by the converter).</p>
+                <h2 style="color:#0f172a;">Open an Office file</h2>
+                <p style="margin:0 0 14px;color:#475569;">Bring a document you already have, and keep working on it in the browser.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click <strong>Open</strong> in the toolbar and pick a .docx, .xlsx or .pptx file. It replaces the text on this page.</p></div>
+                <h3 style="color:#0f172a;">What to look at</h3>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">File</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Check these</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Word (.docx)</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Headings, numbered lists, merged table cells, pictures</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Excel (.xlsx)</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Cell colors, borders, number formats, column widths</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">PowerPoint (.pptx)</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Text boxes, pictures and their positions</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="color:#0f172a;">How it works</h3>
+                <ol>
+                    <li>The editor sends the file to <strong>/importDoc</strong> on the demo server.</li>
+                    <li>The converter turns it into a document the editor can open.</li>
+                    <li>Pictures in the file are saved through <strong>/uploadFile</strong>, so they show up here.</li>
+                </ol>
+                <p style="color:#64748b;font-size:10pt;">Korean word processor files (.hwp, .hwpx) cannot be opened in this demo.</p>
             </div>
         </div>
 

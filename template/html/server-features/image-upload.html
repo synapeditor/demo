@@ -30,7 +30,7 @@
         <div class="demo-head">
             <span class="kicker">Server Feature</span>
             <h1>Image &amp; File Upload</h1>
-            <p class="desc">Insert images, videos, and attachments. The editor uploads each file to <code>/uploadFile</code> and embeds the returned URL.</p>
+            <p class="desc">Add pictures, videos and attachments. Each file is stored on your server, and the document keeps only its address.</p>
             <div class="demo-meta">
                 <span class="pill">server: demo runner</span>
                 <span class="pill">api: /uploadFile</span>
@@ -39,8 +39,20 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Upload Media</h2>
-                <p>Click the <strong>Image</strong> button in the toolbar and choose a file. It is uploaded to the demo server and inserted here.</p>
+                <h2 style="color:#0f172a;">Team trip report</h2>
+                <p style="margin:0 0 14px;color:#475569;">The text is ready. Only the pictures and files are missing.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> put the caret on one of the empty lines below and click <strong>Image</strong>, <strong>Video</strong> or <strong>File</strong> in the toolbar.</p></div>
+                <h3 style="color:#0f172a;">1. A group photo</h3>
+                <p>Add a picture on the next line, then drag its corner to change the size.</p>
+                <p><br></p>
+                <h3 style="color:#0f172a;">2. A short clip</h3>
+                <p>Add a video on the next line. Readers can play it inside the document.</p>
+                <p><br></p>
+                <h3 style="color:#0f172a;">3. The schedule</h3>
+                <p>Attach a PDF or a spreadsheet on the next line. It becomes a link that downloads the file.</p>
+                <p><br></p>
+                <h3 style="color:#0f172a;">Where the files go</h3>
+                <p>The editor sends each file to <strong>/uploadFile</strong> and puts the address it gets back into the document. Replace this address with your own to store files on your server.</p>
             </div>
         </div>
 
@@ -60,7 +72,13 @@
     <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span><span class="str">'new'</span><span class="punc">,</span> <span class="str">'image'</span><span class="punc">,</span> <span class="str">'video'</span><span class="punc">,</span> <span class="str">'file'</span><span class="punc">]</span><span class="punc">,</span>
     <span class="str">'editor.upload.image.api'</span><span class="punc">:</span> <span class="str">'/uploadFile'</span><span class="punc">,</span>
     <span class="str">'editor.upload.video.api'</span><span class="punc">:</span> <span class="str">'/uploadFile'</span><span class="punc">,</span>
-    <span class="str">'editor.upload.file.api'</span><span class="punc">:</span> <span class="str">'/uploadFile'</span>
+    <span class="str">'editor.upload.file.api'</span><span class="punc">:</span> <span class="str">'/uploadFile'</span><span class="punc">,</span>
+    <span class="com">// PDF and Office files are not allowed by default</span>
+    <span class="str">'editor.upload.file.extensions'</span><span class="punc">:</span> <span class="punc">[</span>
+        <span class="str">'bmp'</span><span class="punc">,</span> <span class="str">'gif'</span><span class="punc">,</span> <span class="str">'jpeg'</span><span class="punc">,</span> <span class="str">'jpg'</span><span class="punc">,</span> <span class="str">'png'</span><span class="punc">,</span> <span class="str">'tif'</span><span class="punc">,</span> <span class="str">'tiff'</span><span class="punc">,</span> <span class="str">'webp'</span><span class="punc">,</span>
+        <span class="str">'mp3'</span><span class="punc">,</span> <span class="str">'mp4'</span><span class="punc">,</span> <span class="str">'m4a'</span><span class="punc">,</span> <span class="str">'ogg'</span><span class="punc">,</span> <span class="str">'wav'</span><span class="punc">,</span> <span class="str">'webm'</span><span class="punc">,</span>
+        <span class="str">'txt'</span><span class="punc">,</span> <span class="str">'pdf'</span><span class="punc">,</span> <span class="str">'docx'</span><span class="punc">,</span> <span class="str">'xlsx'</span><span class="punc">,</span> <span class="str">'pptx'</span><span class="punc">,</span> <span class="str">'hwp'</span><span class="punc">,</span> <span class="str">'hwpx'</span><span class="punc">,</span> <span class="str">'zip'</span>
+    <span class="punc">]</span>
 <span class="punc">}</span><span class="punc">)</span><span class="punc">;</span>
 
 <span class="com">// Create editor instance</span>
@@ -74,7 +92,13 @@
 
     <script>
         var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {
-            'editor.toolbar': ['new', 'image', 'video', 'file']
+            'editor.toolbar': ['new', 'image', 'video', 'file'],
+            // PDF and Office files are not allowed by default
+            'editor.upload.file.extensions': [
+                'bmp', 'gif', 'jpeg', 'jpg', 'png', 'tif', 'tiff', 'webp',
+                'mp3', 'mp4', 'm4a', 'ogg', 'wav', 'webm',
+                'txt', 'pdf', 'docx', 'xlsx', 'pptx', 'hwp', 'hwpx', 'zip'
+            ]
         });
         window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
 
@@ -83,7 +107,13 @@
                 "    'editor.toolbar': ['new', 'image', 'video', 'file'],\n" +
                 "    'editor.upload.image.api': '/uploadFile',\n" +
                 "    'editor.upload.video.api': '/uploadFile',\n" +
-                "    'editor.upload.file.api': '/uploadFile'\n" +
+                "    'editor.upload.file.api': '/uploadFile',\n" +
+                "    // PDF and Office files are not allowed by default\n" +
+                "    'editor.upload.file.extensions': [\n" +
+                "        'bmp', 'gif', 'jpeg', 'jpg', 'png', 'tif', 'tiff', 'webp',\n" +
+                "        'mp3', 'mp4', 'm4a', 'ogg', 'wav', 'webm',\n" +
+                "        'txt', 'pdf', 'docx', 'xlsx', 'pptx', 'hwp', 'hwpx', 'zip'\n" +
+                "    ]\n" +
                 "});\n\n" +
                 "// Create editor instance\n" +
                 "var editor = new SynapEditor('synapEditor', config, initialHtml);";

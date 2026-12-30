@@ -25,30 +25,43 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Fullscreen</h1>
-            <p class="desc">Expand the editor to fill the entire browser window for a focused editing experience.</p>
+            <p class="desc">Let the editor fill the whole browser window when you need room to write, and return with one click.</p>
             <div class="demo-meta">
-                <span class="pill">toolbar: fullScreen</span>
+                <span class="pill">toolbar: paragraphStyleWithText · bold · italic · bulletList · fullScreen</span>
             </div>
         </div>
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Fullscreen Mode</h2>
-                <p>When working with long documents or tables and images, fullscreen mode provides a wider view that significantly improves productivity.</p>
-                <p>To return to the normal view, click the <strong>fullscreen button</strong> once more — it toggles the editor back to its original size.</p>
-                <h3>Tips</h3>
+                <h2 style="color:#0f172a;">Remote work: one year later</h2>
+                <p style="margin:0 0 14px;color:#475569;">A long article is where fullscreen helps most: more lines on screen and nothing else around them.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click <strong>Full Screen</strong> at the end of the toolbar, keep writing, then click it again to come back to this page.</p></div>
+                <h3 style="color:#0f172a;">What changed</h3>
+                <p>A year ago we let every team work remotely for up to three days a week. We expected quieter offices. We did not expect how much it would change the way we write things down.</p>
+                <p>Decisions that used to happen at a desk now start as a short document. Someone writes the problem, two options and a suggestion. Others comment during the day, and by the evening there is usually an answer.</p>
+                <h3 style="color:#0f172a;">What worked</h3>
                 <ul>
-                <li>Reviewing documents with many tables and images</li>
-                <li>Writing long-form content with focus</li>
-                <li>Dedicating one screen of a dual-monitor setup to the editor</li>
+                    <li>Shared hours from 10:00 to 15:00, so questions rarely wait overnight</li>
+                    <li>One planned office day a week for reviews</li>
+                    <li>Meeting notes that anyone can find later</li>
                 </ul>
+                <h3 style="color:#0f172a;">What was hard</h3>
+                <p>New colleagues took longer to feel at home. They knew the documents, but not the people behind them. We now pair each new colleague with a partner from another team for the first month.</p>
+                <p>Long documents were a problem too. Some grew to ten pages, and few people read past the second. Our rule today is simple: put the answer first, and the reasons after it.</p>
+                <h3 style="color:#0f172a;">What comes next</h3>
+                <ol>
+                    <li>Keep the three-day rule for another year</li>
+                    <li>Collect all team guides in one place</li>
+                    <li>Ask everyone the same five questions again next spring</li>
+                </ol>
+                <p>If you have a story to add, write it below this line.</p>
             </div>
         </div>
 
         <section class="code-section" id="codeExample">
             <div class="code-head">
                 <h3>Configuration</h3>
-                <span class="meta">mode: classic · 1 button</span>
+                <span class="meta">mode: classic · writing tools + fullscreen</span>
                 <button class="copy-btn" type="button" onclick="copyCode(this)">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
                         <rect x="5" y="5" width="9" height="9" rx="1.2"/>
@@ -60,6 +73,9 @@
             <div class="code-block"><pre><span class="kw">var</span> <span class="var">config</span> <span class="punc">=</span> <span class="fn">Object.assign</span><span class="punc">(</span><span class="punc">{</span><span class="punc">}</span><span class="punc">,</span> <span class="var">synapEditorLicense</span><span class="punc">,</span> <span class="var">synapEditorConfig</span><span class="punc">,</span> <span class="punc">{</span>
     <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span>
         <span class="str">'new'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
+        <span class="str">'paragraphStyleWithText'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
+        <span class="str">'bold'</span><span class="punc">,</span> <span class="str">'italic'</span><span class="punc">,</span> <span class="str">'underline'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
+        <span class="str">'bulletList'</span><span class="punc">,</span> <span class="str">'numberedList'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
         <span class="str">'fullScreen'</span>
     <span class="punc">]</span>
 <span class="punc">}</span><span class="punc">)</span><span class="punc">;</span>
@@ -77,6 +93,9 @@
         var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {
             'editor.toolbar': [
                 'new', '|',
+                'paragraphStyleWithText', '|',
+                'bold', 'italic', 'underline', '|',
+                'bulletList', 'numberedList', '|',
                 'fullScreen'
             ]
         });
@@ -86,9 +105,13 @@
             var code = "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
                 "    'editor.toolbar': [\n" +
                 "        'new', '|',\n" +
+                "        'paragraphStyleWithText', '|',\n" +
+                "        'bold', 'italic', 'underline', '|',\n" +
+                "        'bulletList', 'numberedList', '|',\n" +
                 "        'fullScreen'\n" +
                 "    ]\n" +
-                "});\n\n" +
+                "});\n" +
+                "\n" +
                 "// Create editor instance\n" +
                 "var editor = new SynapEditor('synapEditor', config, initialHtml);";
             navigator.clipboard.writeText(code).catch(function() {});

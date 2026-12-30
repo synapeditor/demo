@@ -97,13 +97,13 @@ needs one extra WSL2 line on Windows, noted there.
 The **AI Assistant** demo (`html/server-features/ai_assistant.html`) uses the demo
 server (no Docker backend) — it proxies AI calls. The page posts to same-origin
 endpoints; the server reads the key from `server/.env` and forwards the request, so the
-key never reaches the browser. A **text-provider toggle** (GPT-4o / Gemini)
+key never reaches the browser. A **text-provider toggle** (OpenAI / Gemini)
 re-initializes the editor with the chosen provider and shows that provider's config
-live. Image generation always uses OpenAI `gpt-image-1`.
+live. Image generation always uses OpenAI (`gpt-image-2`).
 
 ```bash
 # server/.env  (KEY=value form — no quotes, no trailing comma)
-GPT_API_KEY=sk-...           # GPT-4o text + gpt-image-1 images (required for GPT)
+GPT_API_KEY=sk-...           # text (gpt-6-luna) + images (gpt-image-2)
 # GPT_IMAGE_API_KEY=sk-...   # optional; falls back to GPT_API_KEY
 # Gemini: full streaming URL with a CURRENT model + the key (gemini-1.5-flash is retired/404)
 GEMINI_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse&key=...
@@ -197,7 +197,7 @@ demo/                       # repo root = the @synapeditor/create-demo scaffolde
 │   ├── package.json        # scaffolded project manifest ("start": node server.js)
 │   ├── assets/             # shared design system + icons
 │   └── html/               # all demo pages
-│       ├── features/       # Feature demos (12)
+│       ├── features/       # Feature demos (15)
 │       ├── modes/          # Editor mode demos (5)
 │       ├── ui/             # UI setting demos (1)
 │       └── server-features/    # Server-dependent demo pages (5) — need the server/ backend
@@ -215,15 +215,18 @@ The Synap Editor library itself is loaded from the CDN (`https://cdn.synapeditor
 | **Bullets** | Bullet points, multi-level numbered lists, and list indentation | `bulletList` `numberedList` `multiLevelList` `decreaseIndent` `increaseIndent` |
 | **Case Conversion** | Convert selected text to UPPERCASE, lowercase, Title Case, or Toggle Case | `conversion` |
 | **Fullscreen** | Expand the editor to fill the entire browser window | `fullScreen` |
-| **Preview** | Preview final output in print layout; print or save as PDF | `codeBlock` `preview` |
+| **Preview** | See the document without the editing tools, then print it or save it as a PDF | `codeBlock` `preview` `print` |
 | **Source View** | View and edit content directly as HTML source code | `source` |
-| **Ruler** | Precisely adjust indentation, tab positions, and margins | `ruler` |
+| **Ruler** | Set paragraph indents by dragging markers | `ruler` |
 | **Find & Replace** | Search text and replace individually or all at once | `find` |
-| **Table** | Insert and style tables — templates, captions, cell fills, borders, alignment, merge/split, and conditional formatting | `table` `tableStyle` `tableProperties` `conditionalFormatting` `fill` `mergeCell` |
+| **Table** | Insert and style tables — templates, captions, cell fills, borders, alignment, merge/split, and conditional formatting | `table` `tableProperties` `conditionalFormatting` `fill` `mergeCell` |
+| **Form Auto-fill** | Fill a form in the document from your data and read the values back | API: `setTextBySelectors` `getTextBySelectors` |
+| **Image Editor** | Crop, adjust, and draw on pictures; AI tools need the demo server. Loads Synap Editor 3.5.0 | `imageEditor` |
+| **Formula Editor** | Math and chemistry formulas. Needs a separate formula editor key. Loads Synap Editor 3.5.0 | `mathType.math` `mathType.chem` |
 | **Format Painter** | Copy formatting (font, color, alignment) and apply it to other text | `copyRunStyle` `pasteRunStyle` |
 | **Clear Formatting** | Remove all inline formatting and revert to default style | `removeRunStyle` |
-| **Font Size Up/Down** | Increase or decrease font size one step at a time | `growFont` `shrinkFont` |
-| **Keyboard Shortcuts** | Reference list of keyboard shortcuts supported by the editor | `keyboard` |
+| **Font Size Up/Down** | Increase or decrease font size one step at a time | `fontSizeWithText` `growFont` `shrinkFont` |
+| **Keyboard Shortcuts** | The most used shortcuts, with text to practice on | Shortcut: `Ctrl + /` |
 
 
 
@@ -233,7 +236,7 @@ The Synap Editor library itself is loaded from the CDN (`https://cdn.synapeditor
 |------|-------------|--------|
 | **Classic** | Fixed toolbar at the top — the most common editor layout | Default |
 | **Inline** | No fixed toolbar; a floating context toolbar appears on text selection | `'editor.type': 'inline'` |
-| **Document** | A4 paginated editing with headers, footers, margins, and page numbers | `'editor.type': 'document'` |
+| **Document** | Edit on an A4-sized sheet with print margins | `'editor.type': 'document'` |
 | **Preview** | Read-only mode that displays content without editing tools | `'editor.type': 'preview'` |
 | **Iframe** | Editor content isolated in an iframe, preventing host page CSS/script interference | `'editor.mode.iframe': { 'enable': true }` |
 

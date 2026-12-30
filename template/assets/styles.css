@@ -188,6 +188,7 @@ a { color: inherit; text-decoration: none; }
     border-radius: var(--se-radius);
     box-shadow: var(--se-shadow);
 }
+.license-notice[hidden] { display: none; }
 .license-notice .ln-icon {
     flex-shrink: 0;
     width: 42px;

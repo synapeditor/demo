@@ -25,7 +25,7 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Ruler</h1>
-            <p class="desc">Use the top ruler to precisely view and adjust indentation, tab positions, and margins.</p>
+            <p class="desc">Set the indents of a paragraph by dragging markers on a ruler, as you would in a word processor.</p>
             <div class="demo-meta">
                 <span class="pill">toolbar: ruler</span>
             </div>
@@ -33,19 +33,23 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Working with the Ruler</h2>
-                <p>The ruler along the top of the editor mirrors the real print layout. The units shown (cm) match the actual positions on the printed page, so the indents and margins you set here are exactly what you get on paper or in a PDF. Place the caret in any paragraph below and watch the indent markers on the ruler move to reflect that paragraph's settings.</p>
-                <p style="text-indent: 2em;">This paragraph uses a first-line indent. The top marker on the ruler controls where the first line begins, while the bottom marker controls the rest of the paragraph. Drag either marker and the text reflows instantly — useful for traditional manuscript styling where each new paragraph opens with an indented first line, as you can see continuing across these several sentences of running text.</p>
-                <p style="margin-left: 3em;">Here the whole paragraph is indented from the left margin. Left and right indent markers let you carve out a narrower column — handy for quotations, callouts, or nested explanations. Because the ruler measures in centimeters, you can align this block to a precise position and reproduce it consistently across a long document with many similar passages.</p>
-                <p style="margin-left: 3em; margin-right: 3em;">A symmetric left and right indent creates a centered, book-like text column. Try dragging the right indent marker inward and outward: the longer a paragraph runs, the more obvious the margin change becomes, which is why the ruler is easiest to judge with plenty of continuous text rather than a few short lines.</p>
-                <p>Finally, click anywhere along the ruler to drop a tab stop, then press <strong>Tab</strong> in the text to jump the caret to that exact position. Tab stops, indents, and margins together give you fine, repeatable control over page layout — the kind of precision long-form and print-bound documents depend on.</p>
+                <h2 style="color:#0f172a;">Lay out a letter with the ruler</h2>
+                <p style="margin:0 0 14px;color:#475569;">Click a paragraph and the markers on the ruler move to show its indents.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click the paragraph that starts with "Thank you" and drag the lower left marker to the right. A guide line follows the mouse, and the paragraph moves when you let go.</p></div>
+                <p>Dear Ms. Park,</p>
+                <p>Thank you for choosing us for your new document system. This letter sums up what we agreed on Monday, so that both teams can start from the same page.</p>
+                <p style="text-indent:32px;">This paragraph has a first-line indent. The upper marker moves only the first line, which is a common way to open a paragraph in letters and books.</p>
+                <p style="margin-left:60px;margin-right:60px;">This one is indented on both sides, which suits a quotation or a condition that should stand out. The marker at the right end of the ruler sets the right side.</p>
+                <p style="margin-left:40px;text-indent:-40px;">Note: Here the first line starts further left than the rest. This is called a hanging indent, and it is useful for notes and reference lists.</p>
+                <p>Kind regards,<br>The Product Team</p>
+                <p style="color:#64748b;font-size:10pt;">To change several paragraphs together, select them first and then drag a marker. The <strong>Ruler</strong> button hides and shows the ruler.</p>
             </div>
         </div>
 
         <section class="code-section" id="codeExample">
             <div class="code-head">
                 <h3>Configuration</h3>
-                <span class="meta">mode: classic · ruler</span>
+                <span class="meta">mode: classic · ruler shown at start</span>
                 <button class="copy-btn" type="button" onclick="copyCode(this)">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
                         <rect x="5" y="5" width="9" height="9" rx="1.2"/>
@@ -60,6 +64,11 @@
         <span class="str">'ruler'</span>
     <span class="punc">]</span>
 <span class="punc">}</span><span class="punc">)</span><span class="punc">;</span>
+
+<span class="com">// The ruler is hidden at first. Show it once the editor is ready. Set this before creating the editor.</span>
+<span class="var">window</span><span class="punc">.</span><span class="var">SynapEditorInitialized</span> <span class="punc">=</span> <span class="kw">function</span> <span class="punc">(</span><span class="var">e</span><span class="punc">)</span> <span class="punc">{</span>
+    <span class="var">e</span><span class="punc">.</span><span class="var">editor</span><span class="punc">.</span><span class="fn">getUIManager</span><span class="punc">(</span><span class="punc">)</span><span class="punc">.</span><span class="fn">toggleRuler</span><span class="punc">(</span><span class="punc">)</span><span class="punc">;</span>
+<span class="punc">}</span><span class="punc">;</span>
 
 <span class="com">// Create editor instance</span>
 <span class="kw">var</span> <span class="var">editor</span> <span class="punc">=</span> <span class="kw">new</span> <span class="fn">SynapEditor</span><span class="punc">(</span><span class="str">'synapEditor'</span><span class="punc">,</span> <span class="var">config</span><span class="punc">,</span> <span class="var">initialHtml</span><span class="punc">)</span><span class="punc">;</span></pre></div>
@@ -77,6 +86,10 @@
                 'ruler'
             ]
         });
+        // The ruler is hidden at first. Show it once the editor is ready. Set this before creating the editor.
+        window.SynapEditorInitialized = function (e) {
+            e.editor.getUIManager().toggleRuler();
+        };
         window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
 
         function copyCode(btn) {
@@ -85,7 +98,13 @@
                 "        'new', '|',\n" +
                 "        'ruler'\n" +
                 "    ]\n" +
-                "});\n\n" +
+                "});\n" +
+                "\n" +
+                "// The ruler is hidden at first. Show it once the editor is ready. Set this before creating the editor.\n" +
+                "window.SynapEditorInitialized = function (e) {\n" +
+                "    e.editor.getUIManager().toggleRuler();\n" +
+                "};\n" +
+                "\n" +
                 "// Create editor instance\n" +
                 "var editor = new SynapEditor('synapEditor', config, initialHtml);";
             navigator.clipboard.writeText(code).catch(function() {});

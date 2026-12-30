@@ -27,20 +27,18 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Preview</h1>
-            <p class="desc">Preview the final output in print layout and proceed directly to print or save as PDF.</p>
+            <p class="desc">See the document the way readers will, without the editing tools, then send it to the printer or save it as a PDF.</p>
             <div class="demo-meta">
-                <span class="pill">toolbar: codeBlock · preview</span>
+                <span class="pill">toolbar: codeBlock · preview · print</span>
+                <span class="pill">config: editor.preview.style.urls</span>
             </div>
         </div>
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Synap Editor — Product One-Pager</h2>
-                <p style="color:#6b727b;font-size:13px;">Release 3.3 · Prepared by the Product Team · May 2026</p>
-                <p>This document deliberately mixes rich elements — a data table, a highlighted code block, a fill-in form, and a chart figure. Click <strong>Preview</strong> in the toolbar to see it composed for print, then print it or save as PDF.</p>
-
-                <blockquote style="margin:18px 0;padding:14px 20px;border-left:3px solid #39b6b8;background:#f1faf9;border-radius:0 10px 10px 0;color:#16181b;font-style:italic;">“What you see in the editor is exactly what you get on paper.”</blockquote>
-
+                <h2 style="color:#0f172a;">Quarterly product report</h2>
+                <p style="margin:0 0 14px;color:#475569;">Prepared by the Product Team. A table, code, a form and a chart, all in one document.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click <strong>Preview</strong> to hide the editing tools, and click it again to go back. <strong>Print</strong> opens the browser print window, where you can also choose "Save as PDF".</p></div>
                 <h3>1. Key metrics</h3>
                 <table style="border-collapse:collapse;width:100%;font-size:14px;">
                     <thead>
@@ -59,7 +57,7 @@
                             <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;text-align:right;color:#157a52;font-weight:600;">+12.4%</td>
                         </tr>
                         <tr style="background:#f6f8fa;">
-                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Avg. session</td>
+                            <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;">Average session</td>
                             <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;text-align:right;">3m 48s</td>
                             <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;color:#565d65;text-align:right;">4m 12s</td>
                             <td style="padding:11px 14px;border-bottom:1px solid #e9edf1;text-align:right;color:#157a52;font-weight:600;">+10.5%</td>
@@ -73,15 +71,17 @@
                     </tbody>
                 </table>
 
-                <h3>2. Embed snippet</h3>
-                <pre class="se-code-block"><code>// Initialize the editor and export to PDF
-const config = Object.assign({}, synapEditorLicense, synapEditorConfig);
-const editor = new SynapEditor('synapEditor', config);
+                <h3>2. Load and save the report</h3>
+                <pre class="se-code-block"><code>// Put saved HTML into the editor
+editor.openHTML('&lt;p&gt;Quarterly product report&lt;/p&gt;');
 
-editor.setContents('&lt;p&gt;Hello, Synap Editor!&lt;/p&gt;');
-editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
+// Get the HTML to save or publish
+const html = editor.getPublishingHtml();
 
-                <h3>3. Request a demo</h3>
+// Open the browser print window
+editor.printDocument();</code></pre>
+
+                <h3>3. Request a walkthrough</h3>
                 <form style="border:1px solid #e9edf1;border-radius:14px;padding:18px 20px;background:#f6f8fa;">
                     <p style="margin:0 0 12px;"><label>Name&nbsp; <input type="text" value="Jamie Park" style="padding:8px 12px;border:1px solid #dfe4ea;border-radius:10px;background:#fff;"></label></p>
                     <p style="margin:0 0 12px;"><label>Plan&nbsp;
@@ -94,7 +94,7 @@ editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
                     <p style="margin:0;"><button type="button" style="background:#39b6b8;color:#fff;border:0;border-radius:100px;padding:9px 20px;font-weight:600;box-shadow:0 6px 14px -5px rgba(57,182,184,.7);">Submit request</button></p>
                 </form>
 
-                <h3>4. Quarterly trend</h3>
+                <h3>4. Documents saved</h3>
                 <figure style="margin:14px 0;text-align:center;">
                     <div style="display:flex;align-items:flex-end;gap:16px;height:120px;justify-content:center;">
                         <div style="width:46px;height:55%;background:#cdeceb;border-radius:10px 10px 0 0;"></div>
@@ -110,7 +110,7 @@ editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
         <section class="code-section" id="codeExample">
             <div class="code-head">
                 <h3>Configuration</h3>
-                <span class="meta">mode: classic · codeBlock + preview</span>
+                <span class="meta">mode: classic · codeBlock + preview + print</span>
                 <button class="copy-btn" type="button" onclick="copyCode(this)">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
                         <rect x="5" y="5" width="9" height="9" rx="1.2"/>
@@ -120,14 +120,14 @@ editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
                 </button>
             </div>
             <div class="code-block"><pre><span class="com">// Load the code-block highlighter plugin + a theme in &lt;head&gt; for syntax colors:</span>
-<span class="com">// .../plugins/codeBlockHighlighter/codeBlockHighlighter.js  +  themes/github-dark.min.css</span>
+<span class="com">// .../plugins/codeBlockHighlighter/codeBlockHighlighter.min.js  +  themes/github-dark.min.css</span>
 <span class="kw">var</span> <span class="var">config</span> <span class="punc">=</span> <span class="fn">Object.assign</span><span class="punc">(</span><span class="punc">{</span><span class="punc">}</span><span class="punc">,</span> <span class="var">synapEditorLicense</span><span class="punc">,</span> <span class="var">synapEditorConfig</span><span class="punc">,</span> <span class="punc">{</span>
     <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span>
         <span class="str">'new'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
         <span class="str">'codeBlock'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
-        <span class="str">'preview'</span>
+        <span class="str">'preview'</span><span class="punc">,</span> <span class="str">'print'</span>
     <span class="punc">]</span><span class="punc">,</span>
-    <span class="com">// Highlight code blocks in the Preview window too</span>
+    <span class="com">// Highlight code blocks in the preview too</span>
     <span class="str">'editor.preview.style.urls'</span><span class="punc">:</span> <span class="punc">[</span>
         <span class="str">'https://cdn.synapeditor.com/latest/plugins/codeBlockHighlighter/themes/github-dark.min.css'</span>
     <span class="punc">]</span>
@@ -147,9 +147,9 @@ editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
             'editor.toolbar': [
                 'new', '|',
                 'codeBlock', '|',
-                'preview'
+                'preview', 'print'
             ],
-            // Highlight code blocks in the Preview window too — loads the theme into the preview output.
+            // Highlight code blocks in the preview too
             'editor.preview.style.urls': [
                 'https://cdn.synapeditor.com/latest/plugins/codeBlockHighlighter/themes/github-dark.min.css'
             ]
@@ -157,16 +157,20 @@ editor.exportDocument('pdf', { fileName: 'one-pager.pdf' });</code></pre>
         window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
 
         function copyCode(btn) {
-            var code = "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
+            var code = "// Load the code-block highlighter plugin + a theme in <head> for syntax colors:\n" +
+                "// .../plugins/codeBlockHighlighter/codeBlockHighlighter.min.js  +  themes/github-dark.min.css\n" +
+                "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
                 "    'editor.toolbar': [\n" +
                 "        'new', '|',\n" +
                 "        'codeBlock', '|',\n" +
-                "        'preview'\n" +
+                "        'preview', 'print'\n" +
                 "    ],\n" +
+                "    // Highlight code blocks in the preview too\n" +
                 "    'editor.preview.style.urls': [\n" +
                 "        'https://cdn.synapeditor.com/latest/plugins/codeBlockHighlighter/themes/github-dark.min.css'\n" +
                 "    ]\n" +
-                "});\n\n" +
+                "});\n" +
+                "\n" +
                 "// Create editor instance\n" +
                 "var editor = new SynapEditor('synapEditor', config, initialHtml);";
             navigator.clipboard.writeText(code).catch(function() {});

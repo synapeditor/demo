@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Editor | Synap Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="../../assets/synapeditor-icon.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script src="../../license.config.js"></script>
+    <script src="../../synapeditor.config.js"></script>
+    <!-- This page needs Synap Editor 3.5.0 or later, so it names the version instead of using "latest". -->
+    <script src="https://cdn.synapeditor.com/3.5.0/synapeditor.min.js"></script>
+    <script src="https://cdn.synapeditor.com/3.5.0/plugins/icons/basicColorIcons.js"></script>
+    <link rel="stylesheet" href="https://cdn.synapeditor.com/3.5.0/synapeditor.min.css">
+    <!-- Image editor plugin: must load AFTER the core script -->
+    <script src="https://cdn.synapeditor.com/3.5.0/plugins/imageEditor/imageEditor.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.synapeditor.com/3.5.0/plugins/imageEditor/imageEditor.min.css">
+    <style>.demo-shell #editorWrapper + .license-notice { margin: 24px auto 0; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <a href="../../index.html" class="back">← Examples</a>
+        <a href="../../index.html" class="brand">
+            <img class="brand-logo" src="../../assets/synapeditor-logo.png" alt="Synap Editor">
+            <span class="ptag">DEMO</span>
+        </a>
+    </header>
+
+    <main class="demo-shell">
+        <div class="demo-head">
+            <span class="kicker">Feature</span>
+            <h1>Image Editor</h1>
+            <p class="desc">Crop, rotate, adjust and draw on a picture without leaving the document. With the demo server, AI can also remove or change the background.</p>
+            <div class="demo-meta">
+                <span class="pill">toolbar: imageEditor · image</span>
+                <span class="pill">config: imageEditor.config</span>
+                <span class="pill">Synap Editor 3.5.0+</span>
+            </div>
+        </div>
+
+        <div id="editorWrapper">
+            <div id="synapEditor">
+                <h2 style="color:#0f172a;">Edit pictures in the document</h2>
+                <p style="margin:0 0 14px;color:#475569;">Fix a photo where it is, instead of opening another program.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click the picture, then click <strong>Image Editor</strong> in the toolbar. Crop it or change its brightness, and press <strong>OK</strong> to put the result back.</p></div>
+                <p style="text-align:center;"><img src="../../assets/demo/orange-juice.jpg" alt="A glass of orange juice with an orange slice and a yellow straw" width="240" height="360"></p>
+                <h3 style="color:#0f172a;">Everyday tools</h3>
+                <p>Crop, rotate and resize, adjust brightness and color, blur a part, draw with a pen, and add text.</p>
+                <h3 style="color:#0f172a;">AI tools</h3>
+                <ul>
+                    <li><strong>Remove background</strong> keeps the glass and puts it on plain white.</li>
+                    <li><strong>Change background</strong> puts a scene you describe behind it, such as <em>a sunny beach</em>.</li>
+                    <li><strong>Remove object</strong> takes away what you mark, such as the straw.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="license-notice ln-plain" aria-label="AI tools">
+            <div class="ln-body">
+                <h2 class="ln-title">AI tools: <span id="aiState">checking the demo server</span></h2>
+                <p class="ln-desc" id="aiHelp" style="margin:0;">The everyday tools work without a server. The AI tools send the picture through the demo server to OpenAI, using the key in <code>server/.env</code> (<code>GPT_API_KEY</code>). See <code>server/README.md</code> to set it up.</p>
+            </div>
+        </section>
+
+        <section class="code-section" id="codeExample">
+            <div class="code-head">
+                <h3>Configuration</h3>
+                <span class="meta">plugin: imageEditor</span>
+                <button class="copy-btn" type="button" onclick="copyCode(this)">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="5" y="5" width="9" height="9" rx="1.2"/>
+                        <path d="M3 11V3a1 1 0 0 1 1-1h7"/>
+                    </svg>
+                    <span class="label">Copy</span>
+                </button>
+            </div>
+            <div class="code-block"><pre><span class="com">// Load after synapeditor.min.js (3.5.0 or later):</span>
+<span class="com">//   plugins/imageEditor/imageEditor.min.js + .min.css</span>
+<span class="kw">var</span> <span class="var">config</span> <span class="punc">=</span> <span class="fn">Object.assign</span><span class="punc">(</span><span class="punc">{</span><span class="punc">}</span><span class="punc">,</span> <span class="var">synapEditorLicense</span><span class="punc">,</span> <span class="var">synapEditorConfig</span><span class="punc">,</span> <span class="punc">{</span>
+    <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span>
+        <span class="str">'undo'</span><span class="punc">,</span> <span class="str">'redo'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span>
+        <span class="str">'imageEditor'</span><span class="punc">,</span> <span class="str">'image'</span>
+    <span class="punc">]</span><span class="punc">,</span>
+    <span class="com">// Keep edited pictures inside the document, so no upload server is needed</span>
+    <span class="str">'editor.upload.image.base64'</span><span class="punc">:</span> <span class="bool">true</span><span class="punc">,</span>
+    <span class="com">// Optional: the AI tools. Leave this out to use only the everyday tools.</span>
+    <span class="str">'imageEditor.config'</span><span class="punc">:</span> <span class="punc">{</span>
+        <span class="var">ai</span><span class="punc">:</span> <span class="punc">{</span>
+            <span class="var">url</span><span class="punc">:</span> <span class="str">'/requestImageEdit'</span><span class="punc">,</span>
+            <span class="var">notice</span><span class="punc">:</span> <span class="bool">true</span><span class="punc">,</span> <span class="com">// tell the user that the picture is sent to an outside service</span>
+            <span class="var">presets</span><span class="punc">:</span> <span class="punc">[</span>
+                <span class="punc">{</span>
+                    <span class="var">id</span><span class="punc">:</span> <span class="str">'removeBackground'</span><span class="punc">,</span> <span class="var">label</span><span class="punc">:</span> <span class="str">'Remove background'</span><span class="punc">,</span> <span class="var">region</span><span class="punc">:</span> <span class="bool">false</span><span class="punc">,</span>
+                    <span class="var">prompt</span><span class="punc">:</span> <span class="str">'Remove the background completely and keep only the main subject, unchanged, on a plain pure white background.'</span>
+                <span class="punc">}</span><span class="punc">,</span>
+                <span class="punc">{</span>
+                    <span class="var">id</span><span class="punc">:</span> <span class="str">'changeBackground'</span><span class="punc">,</span> <span class="var">label</span><span class="punc">:</span> <span class="str">'Change background'</span><span class="punc">,</span> <span class="var">region</span><span class="punc">:</span> <span class="bool">false</span><span class="punc">,</span> <span class="var">input</span><span class="punc">:</span> <span class="bool">true</span><span class="punc">,</span>
+                    <span class="var">prompt</span><span class="punc">:</span> <span class="str">'Keep the main subject exactly as it is and replace only the background with:'</span>
+                <span class="punc">}</span><span class="punc">,</span>
+                <span class="punc">{</span>
+                    <span class="var">id</span><span class="punc">:</span> <span class="str">'removeObject'</span><span class="punc">,</span> <span class="var">label</span><span class="punc">:</span> <span class="str">'Remove object'</span><span class="punc">,</span> <span class="var">regionRequired</span><span class="punc">:</span> <span class="bool">true</span><span class="punc">,</span>
+                    <span class="var">prompt</span><span class="punc">:</span> <span class="str">'Remove the object in the marked area and fill the area naturally so that it blends seamlessly with its surroundings.'</span>
+                <span class="punc">}</span>
+            <span class="punc">]</span>
+        <span class="punc">}</span>
+    <span class="punc">}</span>
+<span class="punc">}</span><span class="punc">)</span><span class="punc">;</span>
+
+<span class="com">// Create editor instance</span>
+<span class="kw">var</span> <span class="var">editor</span> <span class="punc">=</span> <span class="kw">new</span> <span class="fn">SynapEditor</span><span class="punc">(</span><span class="str">'synapEditor'</span><span class="punc">,</span> <span class="var">config</span><span class="punc">,</span> <span class="var">initialHtml</span><span class="punc">)</span><span class="punc">;</span></pre></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© Synapsoft Corp. Synap Editor</span>
+    </footer>
+
+    <script>
+        var AI_CONFIG = {
+            url: '/requestImageEdit',
+            notice: true, // tell the user that the picture is sent to an outside service
+            presets: [
+                {
+                    id: 'removeBackground', label: 'Remove background', region: false,
+                    prompt: 'Remove the background completely and keep only the main subject, unchanged, on a plain pure white background.'
+                },
+                {
+                    id: 'changeBackground', label: 'Change background', region: false, input: true,
+                    prompt: 'Keep the main subject exactly as it is and replace only the background with:'
+                },
+                {
+                    id: 'removeObject', label: 'Remove object', regionRequired: true,
+                    prompt: 'Remove the object in the marked area and fill the area naturally so that it blends seamlessly with its surroundings.'
+                }
+            ]
+        };
+
+        // The AI tools need the demo server and its OpenAI key. Under `npm start` alone there is
+        // neither, so ask first and leave the AI tools out instead of showing buttons that fail.
+        function hasAiServer() {
+            return fetch('/__demo/health', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (health) { return !!(health && health.keys && health.keys.gpt); })
+                .catch(function () { return false; });
+        }
+
+        hasAiServer().then(function (useAi) {
+            document.getElementById('aiState').textContent = useAi ? 'on' : 'off';
+            var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {
+                'editor.toolbar': [
+                    'undo', 'redo', '|',
+                    'imageEditor', 'image'
+                ],
+                'editor.upload.image.base64': true
+            }, useAi ? { 'imageEditor.config': { ai: AI_CONFIG } } : {});
+            window.editor = new SynapEditor('synapEditor', config, document.getElementById('synapEditor').innerHTML);
+        });
+
+        function copyCode(btn) {
+            var code = "// Load after synapeditor.min.js (3.5.0 or later):\n" +
+                "//   plugins/imageEditor/imageEditor.min.js + .min.css\n" +
+                "var config = Object.assign({}, synapEditorLicense, synapEditorConfig, {\n" +
+                "    'editor.toolbar': [\n" +
+                "        'undo', 'redo', '|',\n" +
+                "        'imageEditor', 'image'\n" +
+                "    ],\n" +
+                "    // Keep edited pictures inside the document, so no upload server is needed\n" +
+                "    'editor.upload.image.base64': true,\n" +
+                "    // Optional: the AI tools. Leave this out to use only the everyday tools.\n" +
+                "    'imageEditor.config': {\n" +
+                "        ai: {\n" +
+                "            url: '/requestImageEdit',\n" +
+                "            notice: true, // tell the user that the picture is sent to an outside service\n" +
+                "            presets: [\n" +
+                "                {\n" +
+                "                    id: 'removeBackground', label: 'Remove background', region: false,\n" +
+                "                    prompt: 'Remove the background completely and keep only the main subject, unchanged, on a plain pure white background.'\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    id: 'changeBackground', label: 'Change background', region: false, input: true,\n" +
+                "                    prompt: 'Keep the main subject exactly as it is and replace only the background with:'\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    id: 'removeObject', label: 'Remove object', regionRequired: true,\n" +
+                "                    prompt: 'Remove the object in the marked area and fill the area naturally so that it blends seamlessly with its surroundings.'\n" +
+                "                }\n" +
+                "            ]\n" +
+                "        }\n" +
+                "    }\n" +
+                "});\n" +
+                "\n" +
+                "// Create editor instance\n" +
+                "var editor = new SynapEditor('synapEditor', config, initialHtml);";
+            navigator.clipboard.writeText(code).catch(function () {});
+            btn.classList.add('copied');
+            btn.querySelector('.label').textContent = 'Copied';
+            setTimeout(function () {
+                btn.classList.remove('copied');
+                btn.querySelector('.label').textContent = 'Copy';
+            }, 1400);
+        }
+    </script>
+    <script src="/assets/sidebar.js"></script>
+</body>
+</html>

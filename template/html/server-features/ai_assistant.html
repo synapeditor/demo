@@ -10,12 +10,13 @@
     <script defer src="../../assets/server-check.js"></script>
     <script src="../../license.config.js"></script>
     <script src="../../synapeditor.config.js"></script>
-    <script src="https://cdn.synapeditor.com/latest/synapeditor.min.js"></script>
-    <script src="https://cdn.synapeditor.com/latest/plugins/icons/basicColorIcons.js"></script>
-    <link rel="stylesheet" href="https://cdn.synapeditor.com/latest/synapeditor.min.css">
+    <!-- gpt-6-luna needs the 3.5.0 plugin, and the editor and plugin versions must match, so this page names the version instead of using "latest". -->
+    <script src="https://cdn.synapeditor.com/3.5.0/synapeditor.min.js"></script>
+    <script src="https://cdn.synapeditor.com/3.5.0/plugins/icons/basicColorIcons.js"></script>
+    <link rel="stylesheet" href="https://cdn.synapeditor.com/3.5.0/synapeditor.min.css">
     <!-- AI Write Supporter plugin — must load AFTER the core script -->
-    <script src="https://cdn.synapeditor.com/latest/plugins/aiWriteSupporter/aiWriteSupporter.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.synapeditor.com/latest/plugins/aiWriteSupporter/aiWriteSupporter.min.css">
+    <script src="https://cdn.synapeditor.com/3.5.0/plugins/aiWriteSupporter/aiWriteSupporter.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.synapeditor.com/3.5.0/plugins/aiWriteSupporter/aiWriteSupporter.min.css">
     <style>
         /* The AI prompt/preview panel renders as position:absolute inside the editor
            (.se-container) and is clamped to the browser viewport, so it intentionally
@@ -68,20 +69,34 @@
         <div class="demo-head">
             <span class="kicker">Server Feature</span>
             <h1>AI Assistant</h1>
-            <p class="desc">Generate and rewrite text, or create images, right inside the editor. Pick a provider in the setup box below — the key, the editor, and the configuration all follow your choice. Requests go through the demo server, which holds your key.</p>
+            <p class="desc">Draft, rewrite, summarize and translate text, or create a picture, right in the document. Requests go through the demo server, which keeps your key.</p>
             <div class="demo-meta">
                 <span class="pill">Text generation</span>
-                <span class="pill" id="metaImagePill">Image generation (GPT-4o)</span>
+                <span class="pill" id="metaImagePill">Image generation (OpenAI)</span>
                 <span class="pill">Runs through the demo server</span>
             </div>
         </div>
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>AI Assistant</h2>
-                <p>Click <strong>Text AI</strong> (✏️) in the toolbar to generate, rewrite, summarize, or translate — using the provider picked in the setup box below the editor.</p>
-                <p>With <strong>GPT-4o</strong> you also get <strong>Image AI</strong> (🖼) to generate an image (uploaded to the server and inserted). <strong>Gemini is text-only here</strong>, so its image button is hidden.</p>
-                <p>Try it: select this paragraph, click <strong>Text AI</strong>, and ask for <em>"Summarize this in one sentence."</em></p>
+                <h2 style="color:#0f172a;">Write faster with AI</h2>
+                <p style="margin:0 0 14px;color:#475569;">Start from the memo below. It is long on purpose.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> select the memo, click <strong>Ask the AI</strong> in the toolbar, and ask <em>"Summarize this in three bullet points."</em></p></div>
+                <h3 style="color:#0f172a;">Memo: remote work policy update</h3>
+                <p>Starting next quarter, all teams may work remotely up to three days per week. Core collaboration hours are 10:00 to 15:00 local time, and team leads will schedule at least one in-person day for planning and reviews.</p>
+                <p>Employees must use company-approved devices and VPN, and home office expenses are capped at $300 per year. Requests for exceptions go to the team lead first and then to HR, who will answer within five business days.</p>
+                <h3 style="color:#0f172a;">More to ask</h3>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Goal</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Ask for</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Rewrite</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">"Make this friendlier and half as long."</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Translate</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">"Translate this into Korean."</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Draft</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">"Write an email that announces this policy to all employees."</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Check</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">"Fix the spelling and grammar."</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="color:#0f172a;">Create a picture</h3>
+                <p>With OpenAI selected, click <strong>Ask an image from AI</strong> and describe what you need, such as <em>"a bright home office with a laptop, flat illustration"</em>. Gemini works with text only in this demo, so that button is hidden.</p>
             </div>
         </div>
 
@@ -97,13 +112,13 @@
                 <div class="ln-head">
                     <h2 class="ln-title">Provider &amp; API key</h2>
                     <div class="aip-seg" role="radiogroup" aria-label="AI text provider">
-                        <button class="aip-opt is-active" type="button" data-ai="gpt"><span class="aip-name">GPT-4o</span><span class="aip-vendor">text + image</span></button>
+                        <button class="aip-opt is-active" type="button" data-ai="gpt"><span class="aip-name">OpenAI</span><span class="aip-vendor">text + image</span></button>
                         <button class="aip-opt" type="button" data-ai="gemini"><span class="aip-name">Gemini</span><span class="aip-vendor">text only</span></button>
                     </div>
                 </div>
 
                 <p class="ln-desc">You're already viewing this <em>through</em> the demo server, so it's running. The only thing AI needs is the selected provider's key in <code>server/.env</code> — restart the server (<code>cd server &amp;&amp; npm start</code>) after you add or change it.</p>
-                <div class="code-block ln-code"><pre><span class="setup-env" data-ai="gpt"><span class="com"># server/.env  —  GPT-4o (text) + gpt-image-1 (image)</span>
+                <div class="code-block ln-code"><pre><span class="setup-env" data-ai="gpt"><span class="com"># server/.env  —  OpenAI, for text and images</span>
 <span class="var">GPT_API_KEY</span><span class="punc">=</span><span class="str">your-openai-key</span></span><span class="setup-env" data-ai="gemini" hidden><span class="com"># server/.env  —  Gemini (text only)</span>
 <span class="var">GEMINI_URL</span><span class="punc">=</span><span class="str">https://…/gemini-2.0-flash:streamGenerateContent?alt=sse&amp;key=…</span></span></pre></div>
             </div>
@@ -128,8 +143,8 @@
     <span class="str">'editor.toolbar'</span><span class="punc">:</span> <span class="punc">[</span><span class="str">'undo'</span><span class="punc">,</span> <span class="str">'redo'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span> <span class="str">'bold'</span><span class="punc">,</span> <span class="str">'italic'</span><span class="punc">,</span> <span class="str">'underline'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span> <span class="str">'image'</span><span class="punc">,</span> <span class="str">'|'</span><span class="punc">,</span> <span class="str">'openTextAI'</span><span class="punc">,</span> <span class="str">'openImageAI'</span><span class="punc">]</span><span class="punc">,</span>
     <span class="str">'editor.upload.image.api'</span><span class="punc">:</span> <span class="str">'/uploadFile'</span><span class="punc">,</span>
     <span class="str">'aiWriteSupporter.config'</span><span class="punc">:</span> <span class="punc">{</span>
-        <span class="var">text</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">ai</span><span class="punc">:</span> <span class="str">'gpt'</span><span class="punc">,</span> <span class="var">url</span><span class="punc">:</span> <span class="str">'/requestGPT'</span><span class="punc">,</span> <span class="var">requestBody</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">model</span><span class="punc">:</span> <span class="str">'gpt-4o'</span> <span class="punc">}</span> <span class="punc">}</span><span class="punc">,</span>
-        <span class="var">image</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">url</span><span class="punc">:</span> <span class="str">'/requestGPTImage'</span> <span class="punc">}</span>   <span class="com">// gpt-image-1</span>
+        <span class="var">text</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">ai</span><span class="punc">:</span> <span class="str">'gpt'</span><span class="punc">,</span> <span class="var">url</span><span class="punc">:</span> <span class="str">'/requestGPT'</span><span class="punc">,</span> <span class="var">requestBody</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">model</span><span class="punc">:</span> <span class="str">'gpt-6-luna'</span> <span class="punc">}</span> <span class="punc">}</span><span class="punc">,</span>
+        <span class="var">image</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">url</span><span class="punc">:</span> <span class="str">'/requestGPTImage'</span><span class="punc">,</span> <span class="var">requestBody</span><span class="punc">:</span> <span class="punc">{</span> <span class="var">model</span><span class="punc">:</span> <span class="str">'gpt-image-2'</span> <span class="punc">}</span> <span class="punc">}</span>
     <span class="punc">}</span>
 <span class="punc">}</span><span class="punc">)</span><span class="punc">;</span>
 
@@ -160,7 +175,7 @@
             gpt: {
                 toolbar: ['undo', 'redo', '|', 'bold', 'italic', 'underline', '|', 'image', '|', 'openTextAI', 'openImageAI'],
                 upload: { 'editor.upload.image.api': '/uploadFile' },
-                ai: { text: { ai: 'gpt', url: '/requestGPT', requestBody: { model: 'gpt-4o' } }, image: { url: '/requestGPTImage' } }
+                ai: { text: { ai: 'gpt', url: '/requestGPT', requestBody: { model: 'gpt-6-luna' } }, image: { url: '/requestGPTImage', requestBody: { model: 'gpt-image-2' } } }
             },
             gemini: {
                 toolbar: ['undo', 'redo', '|', 'bold', 'italic', 'underline', '|', 'openTextAI'],
@@ -198,7 +213,7 @@
             // The image channel is OpenAI-only, so the "Image generation" header pill
             // belongs to GPT — hide it under Gemini (text only).
             document.getElementById('metaImagePill').hidden = (provider !== 'gpt');
-            document.getElementById('cfgProvider').textContent = (provider === 'gemini') ? '— Gemini' : '— GPT-4o';
+            document.getElementById('cfgProvider').textContent = (provider === 'gemini') ? ': Gemini' : ': OpenAI';
         }
 
         document.querySelectorAll('.aip-opt').forEach(function (b) {
@@ -225,8 +240,8 @@
                     "    'editor.toolbar': ['undo', 'redo', '|', 'bold', 'italic', 'underline', '|', 'image', '|', 'openTextAI', 'openImageAI'],\n" +
                     "    'editor.upload.image.api': '/uploadFile',\n" +
                     "    'aiWriteSupporter.config': {\n" +
-                    "        text: { ai: 'gpt', url: '/requestGPT', requestBody: { model: 'gpt-4o' } },\n" +
-                    "        image: { url: '/requestGPTImage' }   // gpt-image-1\n" +
+                    "        text: { ai: 'gpt', url: '/requestGPT', requestBody: { model: 'gpt-6-luna' } },\n" +
+                    "        image: { url: '/requestGPTImage', requestBody: { model: 'gpt-image-2' } }\n" +
                     "    }\n" +
                     "});\n\n" +
                     "var editor = new SynapEditor('synapEditor', config, initialHtml);";

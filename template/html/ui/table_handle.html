@@ -27,7 +27,7 @@
         <div class="demo-head">
             <span class="kicker">UI Setting</span>
             <h1>Table Handle</h1>
-            <p class="desc">Configure the behavior and display of row and column handles that appear when hovering over a table.</p>
+            <p class="desc">Handles around a table let you select, add and move rows and columns with the mouse. One option turns them on or off.</p>
             <div class="demo-meta">
                 <span class="pill">config: editor.table.handle · toolbar: new · table</span>
             </div>
@@ -35,17 +35,25 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>What are Table Handles?</h2>
-                <p>When you hover over a table, handles appear for adding/deleting, resizing, and aligning rows and columns.</p>
-                <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;">
-                <thead><tr><th>Product</th><th>Version</th><th>Release</th></tr></thead>
-                <tbody>
-                <tr><td>Synap Editor</td><td>3.0.2</td><td>2026.05</td></tr>
-                <tr><td>SynapViewer</td><td>4.1.0</td><td>2026.04</td></tr>
-                <tr><td>SynapDocSwift</td><td>2.7.1</td><td>2026.03</td></tr>
-                </tbody>
+                <h2 style="color:#0f172a;">Launch schedule</h2>
+                <p style="margin:0 0 14px;color:#475569;">Click a cell to see the handles above and to the left of the table.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> click <strong>Development</strong>, then use a <strong>+</strong> on the left side to add a row. Add "Beta test" and a date.</p></div>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Milestone</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Date</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Owner</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Requirements freeze</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">April 15</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Product</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Development</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">May 20</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Engineering</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Launch</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">June 1</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">All teams</td></tr>
+                    </tbody>
                 </table>
-                <p>Synap Editor allows fine-grained control over the visibility and behavior of these handles.</p>
+                <h3 style="color:#0f172a;">What the handles do</h3>
+                <ul>
+                    <li>Click a bar to select the whole row or column.</li>
+                    <li>Click <strong>+</strong> to add a row or column in that place.</li>
+                    <li>Drag the handle at the top left corner to move the table.</li>
+                    <li>Drag a cell border to change its size.</li>
+                </ul>
+                <p style="color:#64748b;font-size:10pt;">Set <strong>editor.table.handle</strong> to false to hide the handles. The Table button and the menus keep working.</p>
             </div>
         </div>
 

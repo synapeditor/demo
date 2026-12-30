@@ -68,22 +68,36 @@
     <main>
         <section class="index-hero">
             <h1>Synap <b>Editor</b> Demo</h1>
-            <span class="ver">v3.4.7</span>
+            <span class="ver">v3.5.0</span>
         </section>
 
         <section class="index-editor" aria-label="Live editor (Classic mode)">
             <div id="editorWrapper">
                 <div id="synapEditor">
-                    <h1>Try it here 👋</h1>
-                    <p>A web-based <b>WYSIWYG HTML editor</b> for your app. This is <b>Classic mode</b> — type, format, or paste anything here to try it.</p>
-                    <h3>Things to try</h3>
+                    <h1 style="color:#0f172a;">Synap Editor at a glance</h1>
+                    <p style="margin:0 0 14px;color:#475569;">A document editor for your web app. Everything on this page can be edited, so go ahead and change it.</p>
+                    <h2 style="color:#0f172a;">1. Tables that calculate</h2>
+                    <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> change any number in the table, press <strong>Tab</strong>, and watch the green totals follow.</p></div>
+                    <table style="border-collapse: collapse; width: 100%; line-height: 1.4;">
+                    <colgroup><col style="width: 28%;"><col style="width: 18%;"><col style="width: 18%;"><col style="width: 18%;"><col style="width: 18%;"></colgroup>
+                    <tbody>
+                    <tr><td style="background-color: rgb(234, 248, 248); text-align: center; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="color: rgb(35, 123, 125); font-weight: 700;">Item</span></p></td><td style="background-color: rgb(234, 248, 248); text-align: center; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="color: rgb(35, 123, 125); font-weight: 700;">Q1</span></p></td><td style="background-color: rgb(234, 248, 248); text-align: center; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="color: rgb(35, 123, 125); font-weight: 700;">Q2</span></p></td><td style="background-color: rgb(234, 248, 248); text-align: center; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="color: rgb(35, 123, 125); font-weight: 700;">Q3</span></p></td><td style="background-color: rgb(234, 248, 248); text-align: center; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="color: rgb(35, 123, 125); font-weight: 700;">Total</span></p></td></tr>
+                    <tr><td style="padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span>Licenses</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="1200" data-formula-value="1200" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>1,200</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="1350" data-formula-value="1350" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>1,350</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="1500" data-formula-value="1500" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>1,500</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(B2:D2)" data-formula-value="4050" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">4,050</span></p></td></tr>
+                    <tr><td style="padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span>Support</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="400" data-formula-value="400" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>400</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="420" data-formula-value="420" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>420</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="450" data-formula-value="450" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>450</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(B3:D3)" data-formula-value="1270" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">1,270</span></p></td></tr>
+                    <tr><td style="padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span>Training</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="150" data-formula-value="150" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>150</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="180" data-formula-value="180" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>180</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240);" data-formula-text="210" data-formula-value="210" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span>210</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(B4:D4)" data-formula-value="540" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">540</span></p></td></tr>
+                    <tr><td style="padding: 8px 10px; border: 1px solid rgb(226, 232, 240);"><p style="margin: 0px;"><span style="font-weight: 700;">Total</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(B2:B4)" data-formula-value="1750" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">1,750</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(C2:C4)" data-formula-value="1950" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">1,950</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(D2:D4)" data-formula-value="2160" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">2,160</span></p></td><td style="text-align: right; padding: 8px 10px; border: 1px solid rgb(226, 232, 240); background-color: rgb(230, 246, 238);" data-formula-text="SUM(E2:E4)" data-formula-value="5860" data-number-format-code="#,##0" data-number-format-id="3"><p style="margin: 0px;"><span style="font-weight: 700; color: rgb(17, 98, 61);">5,860</span></p></td></tr>
+                    </tbody></table>
+                    <h2 style="color:#0f172a;">2. Your Office documents</h2>
+                    <p>Copy part of a Word or Excel file and paste it here. Headings, lists, tables and colors come along. With the demo server you can also open whole .docx, .xlsx and .pptx files from the <strong>File</strong> menu.</p>
+                    <h2 style="color:#0f172a;">3. The HTML is yours</h2>
+                    <p>Click <strong>View Source</strong> (&lt;/&gt;) in the toolbar to see and edit the HTML behind this document.</p>
+                    <h2 style="color:#0f172a;">More examples</h2>
                     <ul>
-                        <li><b>Paste from Microsoft Word</b> — headings, lists, tables and images come along.</li>
-                        <li><b>Insert a table</b> and drag its borders to resize rows and columns.</li>
-                        <li><b>Open Source View</b> (&lt;/&gt;) to see the HTML behind this page.</li>
-                        <li><b>Import a .docx, .xlsx or .pptx file</b> from the File menu (needs the demo server).</li>
+                        <li><strong>Form Auto-fill</strong> fills a price quote from your data.</li>
+                        <li><strong>Image Editor</strong> edits photos inside the document.</li>
+                        <li><strong>Document mode</strong> lays the text out on an A4 sheet.</li>
                     </ul>
-                    <blockquote><i>Each example in the sidebar opens a focused demo of one feature or editor mode.</i></blockquote>
+                    <p>Pick one from the list on the left.</p>
                 </div>
             </div>
         </section>
@@ -123,7 +137,7 @@
                 <div class="cat" id="features">
                     <div class="cat-head">
                         <h2>Features</h2>
-                        <span class="count">12 items</span>
+                        <span class="count">15 items</span>
                     </div>
                     <ul>
                         <li><a href="./html/features/bullets.html"><span class="bullet"></span><span class="kr">Bullets</span><span class="arrow">→</span></a></li>
@@ -134,6 +148,9 @@
                         <li><a href="./html/features/ruler.html"><span class="bullet"></span><span class="kr">Ruler</span><span class="arrow">→</span></a></li>
                         <li><a href="./html/features/find_replace.html"><span class="bullet"></span><span class="kr">Find &amp; Replace</span><span class="arrow">→</span></a></li>
                         <li><a href="./html/features/table.html"><span class="bullet"></span><span class="kr">Table</span><span class="arrow">→</span></a></li>
+                        <li><a href="./html/features/form_autofill.html"><span class="bullet"></span><span class="kr">Form Auto-fill</span><span class="arrow">→</span></a></li>
+                        <li><a href="./html/features/image_editor.html"><span class="bullet"></span><span class="kr">Image Editor</span><span class="arrow">→</span></a></li>
+                        <li><a href="./html/features/formula_editor.html"><span class="bullet"></span><span class="kr">Formula Editor</span><span class="arrow">→</span></a></li>
                         <li><a href="./html/features/format_painter.html"><span class="bullet"></span><span class="kr">Format Painter</span><span class="arrow">→</span></a></li>
                         <li><a href="./html/features/clear_format.html"><span class="bullet"></span><span class="kr">Clear Formatting</span><span class="arrow">→</span></a></li>
                         <li><a href="./html/features/font_size.html"><span class="bullet"></span><span class="kr">Font Size Up/Down</span><span class="arrow">→</span></a></li>

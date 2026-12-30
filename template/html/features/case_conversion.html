@@ -25,7 +25,7 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Case Conversion</h1>
-            <p class="desc">Convert selected text to UPPERCASE, lowercase, Title Case, or Toggle Case.</p>
+            <p class="desc">Change the case of selected text without retyping it. Fonts, colors and other formatting stay as they are.</p>
             <div class="demo-meta">
                 <span class="pill">toolbar: conversion</span>
             </div>
@@ -33,15 +33,21 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Case Conversion</h2>
-                <p>Select the text below and click the <strong>Aa</strong> button in the toolbar to choose a conversion option.</p>
-                <p style="background:#e8f6f6;padding:10px 14px;border-radius:4px;border-left:3px solid #39b6b8;">Synap Editor is a Web-based WYSIWYG HTML editor.</p>
-                <ul>
-                <li><strong>UPPERCASE</strong> — SYNAP EDITOR IS A WEB-BASED WYSIWYG HTML EDITOR.</li>
-                <li><strong>lowercase</strong> — synap editor is a web-based wysiwyg html editor.</li>
-                <li><strong>Title Case</strong> — Synap Editor Is A Web-Based Wysiwyg Html Editor.</li>
-                <li><strong>Toggle Case</strong> — sYNAP eDITOR IS A wEB-BASED wysiwyg html EDITOR. <span style="color:#6b727b;">(inverts the case of every letter)</span></li>
-                </ul>
+                <h2 style="color:#0f172a;">Fix the headings in this draft</h2>
+                <p style="margin:0 0 14px;color:#475569;">Text collected from several people rarely agrees on capital letters. Clean it up in a few clicks.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> select one of the lines in the first column, click <strong>Aa</strong> in the toolbar, and choose the option named next to it.</p></div>
+                <table style="border-collapse:collapse;width:100%;">
+                    <tbody>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Select this text</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">Choose</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;background-color:#eaf8f8;color:#237b7d;font-weight:700;">You get</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">QUARTERLY TEAM UPDATE</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Title Case</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Quarterly Team Update</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">PLEASE REPLY BY FRIDAY.</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Lowercase</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">please reply by friday.</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">draft, do not share</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Uppercase</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">DRAFT, DO NOT SHARE</td></tr>
+                        <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">cAPS LOCK WAS ON</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Toggle Case</td><td style="border:1px solid #e2e8f0;padding:8px 12px;text-align:left;">Caps lock was on</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="color:#0f172a;">Formatting is kept</h3>
+                <p>Only the letters change. Try Uppercase on this sentence: <strong>Launch</strong> is on <span style="color:#2c9698;font-weight:700;">June 1</span>, and <em>every team</em> has a part.</p>
+                <p style="color:#64748b;font-size:10pt;">Select some text first. With only a caret and no selection, nothing changes. One undo brings the original text back.</p>
             </div>
         </div>
 

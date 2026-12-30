@@ -25,7 +25,7 @@
         <div class="demo-head">
             <span class="kicker">Feature</span>
             <h1>Format Painter</h1>
-            <p class="desc">Copy only the formatting (font, color, alignment, etc.) of selected text and apply it to other text.</p>
+            <p class="desc">Copy the look of one piece of text (font, size, color, weight) and apply it to other text.</p>
             <div class="demo-meta">
                 <span class="pill">toolbar: copyRunStyle · pasteRunStyle</span>
             </div>
@@ -33,13 +33,18 @@
 
         <div id="editorWrapper">
             <div id="synapEditor">
-                <h2>Try Format Painter</h2>
-                <p>Put the caret in the styled <strong>Source</strong> line and click <strong>Copy Run Style</strong>. Then select a target line and click <strong>Paste Run Style</strong> — the character formatting (font, size, color, weight) is copied over.</p>
-                <p style="font-family: Georgia, serif; font-size: 18px; color: #279b9d; font-weight: 600;"><span style="font-family: Georgia, serif; font-size: 13.5pt; color: #279b9d; font-weight: 600;">Source — copy the formatting from this text.</span></p>
-                <hr>
-                <p><span>Target 1 — Plain text. Apply the copied formatting here.</span></p>
-                <p><span>Target 2 — Another plain paragraph to try.</span></p>
-                <p><span>Target 3 — One more line to practice on.</span></p>
+                <h2 style="color:#0f172a;">Make the section titles match</h2>
+                <p style="margin:0 0 14px;color:#475569;">The first title below is styled. The other three are still plain text.</p>
+                <div style="background-color:#eaf8f8;border-left:3px solid #2c9698;border-radius:8px;padding:12px 16px;margin:0 0 18px;"><p style="margin:0;color:#0d2e2f;"><strong>Try it:</strong> <strong>select</strong> the green title "Highlights" and click <strong>Copy Format</strong>. Then select "Numbers" and click <strong>Paste Format</strong>. Repeat for the last two; the copied format stays until you copy another.</p></div>
+                <p><span style="font-family:Georgia, serif;font-size:16pt;color:#2c9698;font-weight:700;">Highlights</span></p>
+                <p>The new onboarding flow is live for all customers, and pages load faster than last quarter.</p>
+                <p>Numbers</p>
+                <p>Active users grew from 12,400 to 15,900. Support tickets fell from 840 to 610.</p>
+                <p>Next quarter</p>
+                <p>We will focus on search quality and on making the mobile editor faster.</p>
+                <p>Thanks</p>
+                <p>Two engineers joined the platform team this quarter. Welcome!</p>
+                <p style="color:#64748b;font-size:10pt;">Shortcuts: Ctrl + Alt + C to copy and Ctrl + Alt + V to paste (⌘ Option C and ⌘ Option V on macOS). Select text for both steps; a caret alone is not enough.</p>
             </div>
         </div>
 

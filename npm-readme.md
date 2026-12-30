@@ -66,8 +66,9 @@ Questions: [synapeditor.com](https://www.synapeditor.com) or support@synapeditor
 
 ## What you get
 
-- **Features (12)**: bullets, case conversion, clear formatting, find & replace, font size,
-  format painter, fullscreen, preview, ruler, shortcuts, source view, table
+- **Features (15)**: bullets, case conversion, clear formatting, find & replace, font size,
+  format painter, fullscreen, preview, ruler, shortcuts, source view, table,
+  form auto-fill, image editor, formula editor
 - **Editor Modes (5)**: classic, inline, document, preview, iframe
 - **UI Settings (1)**: table handle
 - **Server Features (5)**: AI assistant, import, export, image/file upload, collaboration

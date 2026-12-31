@@ -42,7 +42,7 @@ services:
     build:
       context: ./docker
       dockerfile: converter.Dockerfile
-    image: converter-api-patched:1.0.2
+    image: converter-api-patched:1.0.3
     container_name: converter-api
     ports:
       - "${CONVERTER_PORT:-8080}:8080"

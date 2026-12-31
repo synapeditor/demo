@@ -19,7 +19,7 @@ services:
     platform: linux/amd64
     # Built from the export_api repo (already Node 24), so it runs as-is. Pinned to a
     # version tag: a cached :latest would never be refreshed by `docker compose up`.
-    image: ghcr.io/synapeditor/export-api:0.0.11
+    image: ghcr.io/synapeditor/export-api:0.0.12
     container_name: export-api
     ports:
       - "${EXPORT_PORT:-9090}:9090"
